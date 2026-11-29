@@ -1,6 +1,8 @@
 # Task-1: Extractor
-# Create a function that automatically takes two documents as input
-# and applies adequate input validation measures.
+# The author, Kumi Weilbacher acknowledges the use of ChatGPT which was created by OpenAI 
+# to assist with additional helper functions provided in the code as a way to ensure
+# the extraction process proceeds smoothly given the number of pages per document along with
+# adding checkpoints to view progress of the extraction.
 
 import os
 import ollama
@@ -8,6 +10,8 @@ import pymupdf
 import json
 import yaml
 
+# Create a function that automatically takes two documents as input
+# and applies adequate input validation measures.
 def valid_pdfs(pdf1, pdf2):
     if not os.path.isfile(pdf1):
         raise FileNotFoundError(f"Cannot find file: {pdf1}")
@@ -134,7 +138,6 @@ def save_llm_log(llm_name, prompt, prompt_type, output, log_path):
 # KDEs in the two input documents.
 # This function must use the Gemma-3-1B LLM.
 # One KDE can map to multiple requirements.
-
 def get_kdes(document, prompt, prompt_type="zero-shot", log_path=None):
     request_prompt = (
         prompt +
@@ -232,7 +235,6 @@ def combine_kdes(all_res):
     combined = {}
 
     for res in all_res:
-        # Skip sections that are None or not dictionaries
         if not isinstance(res, dict):
             continue
 
@@ -246,7 +248,6 @@ def combine_kdes(all_res):
             if not name:
                 continue
 
-            # Check if this KDE element already exists
             existing = None
 
             for item in combined.values():
@@ -255,17 +256,14 @@ def combine_kdes(all_res):
                     break
 
             if existing:
-                # Merge requirements into existing KDE
                 for req in requirements:
                     if req not in existing["requirements"]:
                         existing["requirements"].append(req)
             else:
-                # Add a new KDE element
                 combined[f"element{len(combined) + 1}"] = {
                     "name": name,
                     "requirements": requirements
                 }
-
     return combined
 
 # Function to process document and get KDEs
@@ -284,7 +282,7 @@ def process_file(pdf_path, prompt, prompt_type="zero-shot"):
     doc_text = extract_contents(pdf_path)
     sections = split_text(doc_text)
 
-    # Create a unique checkpoint file for this document and prompt
+    # Used to provide checkpoints during extraction
     prompt_id = hashlib.md5(prompt.encode()).hexdigest()[:6]
 
     filename = os.path.basename(pdf_path).replace(".pdf", "")
@@ -317,14 +315,14 @@ def process_file(pdf_path, prompt, prompt_type="zero-shot"):
         all_res[i] = result
         completed.append(i)
 
-        # Save progress after every section
+        # Save progress
         with open(checkpoint_path, "w") as f:
             json.dump({
                 "results": all_res,
                 "completed": completed
             }, f, indent=2)
 
-        # Save combined results so far
+        # Save combined results
         current_results = [res for res in all_res if res is not None]
         combined = combine_kdes(current_results)
 
