@@ -2,8 +2,12 @@
 Secure Software Process project for Fall 2026  
 Due: December 1, 2026 @ 11:59PM (CST)  
 # Group Members   
-Kumi Weilbacher, 904252139, kmw0168@auburn.edu
+**Member 1:** Kumi Weilbacher  
+- **Student ID:** 904252139  
+- **AU Email:** kmw0168@auburn.edu  
 - **Contributions:** Task 1 & Task 2  
 
-Colin, , 
+Colin  
+- **Student ID:**
+- **AU Email:**
 - **Contributions:** Task 3 & Task 4  
