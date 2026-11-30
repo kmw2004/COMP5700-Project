@@ -1,15 +1,18 @@
 # Task-2: Comparator
+# The author, Kumi Weilbacher, would like to acknowledge the use of ChatGPT which was created by OpenAI to assist with managing YAML files, function guidance and syntax, and implementation.
+# Additional sources are provided below.
 import yaml
 import os
 
-# Create a function that automatically takes the two YAML files as input from the Task-1.
+# FUNCTION 1: Create a function that automatically takes the two YAML files as input from the Task-1.
 def load_yaml_files(file1, file2):
+    # File validation
     if not os.path.isfile(file1):
         raise FileNotFoundError(f"Cannot find file: {file1}")
 
     if not os.path.isfile(file2):
         raise FileNotFoundError(f"Cannot find file: {file2}")
-
+    # Source: https://www.freecodecamp.org/news/with-open-in-python-with-statement-syntax-example/
     with open(file1, "r") as f:
         data1 = yaml.safe_load(f)
 
@@ -18,15 +21,16 @@ def load_yaml_files(file1, file2):
 
     return data1, data2
 
-# Function to compare KDE names and write differences to a text file
+# FUNCTION 2: Create a function that identifies differences in the two YAML files with respect to names of key data elements.
 def compare_names(data1, data2, output_path):
     names1 = {element["name"] for element in data1.values()}
     names2 = {element["name"] for element in data2.values()}
 
     only_in_file1 = names1 - names2
     only_in_file2 = names2 - names1
-
+    # Output of the function will be a TEXT file with the names of the elements that are different across the two YAML files as input.
     with open(output_path, "w") as f:
+        # If there are no differences, then report 'NO DIFFERENCES IN REGARDS TO ELEMENT NAMES' in a TEXT file.
         if not only_in_file1 and not only_in_file2:
             f.write("NO DIFFERENCES IN REGARDS TO ELEMENT NAMES\n")
         else:
@@ -40,7 +44,8 @@ def compare_names(data1, data2, output_path):
 
     return only_in_file1, only_in_file2
 
-# Function to compare KDE requirements and write differences to a text file
+# FUNCTION 3: Create a function that identifies differences in the two YAML files with respect to names of key data requirements.
+# Output of the function will be a TEXT file with the names of the elements that are different across the two YAML files as input along with their requirements.
 def compare_requirements(data1, data2, output_path):
     requirements1 = {
         element["name"]: set(element["requirements"])
@@ -65,7 +70,7 @@ def compare_requirements(data1, data2, output_path):
                 "only_in_file1": req1 - req2,
                 "only_in_file2": req2 - req1
             }
-
+    # If there are no differences, then report 'NO DIFFERENCES IN REGARDS TO ELEMENT REQUIREMENTS' in a TEXT file.
     with open(output_path, "w") as f:
         if not differences:
             f.write("NO DIFFERENCES IN REGARDS TO ELEMENT REQUIREMENTS\n")
