@@ -1,17 +1,19 @@
 # Task-1: Extractor
 # The author, Kumi Weilbacher acknowledges the use of ChatGPT which was created by OpenAI 
-# to assist with additional helper functions provided in the code as a way to ensure
+# to assist with additional helper functions provided in the code below (lines) as a way to ensure
 # the extraction process proceeds smoothly given the number of pages per document along with
-# adding checkpoints to view progress of the extraction.
+# adding checkpoints to view progress of the extraction, and also miscellaneous syntax.
 
+# Additional resources are provided below as supplemental references to Python syntax and general implementation.
 import os
 import ollama
 import pymupdf
 import json
 import yaml
 
-# Create a function that automatically takes two documents as input
+# FUNCTION 1: Create a function that automatically takes two documents as input
 # and applies adequate input validation measures.
+# Reference: 
 def valid_pdfs(pdf1, pdf2):
     if not os.path.isfile(pdf1):
         raise FileNotFoundError(f"Cannot find file: {pdf1}")
@@ -27,8 +29,9 @@ def valid_pdfs(pdf1, pdf2):
 
     return True
 
-# Create a function that constructs a zero-shot prompt to identify
+# FUNCTION 2: Create a function that constructs a zero-shot prompt to identify
 # key data elements in the two input documents. Output will be a string.
+# Reference: 
 def zero_shot_prompt():
     prompt = """
     Identify all key data elements (KDEs) in the given CIS Docker Benchmark document.
@@ -52,8 +55,9 @@ def zero_shot_prompt():
     return prompt
 
 
-# Create a function that constructs a few-shot prompt to identify
+# FUNCTION 4: Create a function that constructs a few-shot prompt to identify
 # key data elements in the two input documents. Output will be a string.
+# Reference: 
 def few_shot_prompt():
     prompt = """
     Identify all key data elements (KDEs) in the given CIS Docker Benchmark document.
@@ -81,8 +85,9 @@ def few_shot_prompt():
     return prompt
 
 
-# Create a function that constructs a chain-of-thought prompt to identify
+# FUNCTION 6: Create a function that constructs a chain-of-thought prompt to identify
 # key data elements in the two input documents. Output will be a string.
+# Reference: 
 def chain_of_thought():
     prompt = """
     Identify all key data elements (KDEs) in the given CIS Docker Benchmark document.
@@ -134,7 +139,7 @@ def save_llm_log(llm_name, prompt, prompt_type, output, log_path):
 
         log.write("=" * 60 + "\n\n")
 
-# Create a function that uses each of the constructed prompts to identify
+# FUNCTION 5: Create a function that uses each of the constructed prompts to identify
 # KDEs in the two input documents.
 # This function must use the Gemma-3-1B LLM.
 # One KDE can map to multiple requirements.
