@@ -1,10 +1,11 @@
 # Task-1: Extractor
 # The author, Kumi Weilbacher acknowledges the use of ChatGPT which was created by OpenAI 
-# to assist with additional helper functions provided in the code below (lines) as a way to ensure
+# to assist with additional helper functions provided in the code below (lines 222-) as a way to ensure
 # the extraction process proceeds smoothly given the number of pages per document along with
-# adding checkpoints to view progress of the extraction, and also miscellaneous syntax.
+# adding checkpoints to view progress of the extraction (lines 308-367), and also miscellaneous syntax.
 
 # Additional resources are provided below as supplemental references to Python syntax and general implementation.
+
 import os
 import ollama
 import pymupdf
@@ -13,14 +14,16 @@ import yaml
 
 # FUNCTION 1: Create a function that automatically takes two documents as input
 # and applies adequate input validation measures.
-# Reference: 
+# Reference: https://docs.python.org/3/tutorial/errors.html
 def valid_pdfs(pdf1, pdf2):
+    # This chunk is to ensure the input files are found.
     if not os.path.isfile(pdf1):
         raise FileNotFoundError(f"Cannot find file: {pdf1}")
 
     if not os.path.isfile(pdf2):
         raise FileNotFoundError(f"Cannot find file: {pdf2}")
-
+        
+    # This chunk is to ensure input files are validated as PDFs.
     if not pdf1.lower().endswith(".pdf"):
         raise ValueError("First input file must be a PDF.")
 
@@ -31,7 +34,7 @@ def valid_pdfs(pdf1, pdf2):
 
 # FUNCTION 2: Create a function that constructs a zero-shot prompt to identify
 # key data elements in the two input documents. Output will be a string.
-# Reference: 
+# Reference: https://www.geeksforgeeks.org/nlp/zero-shot-prompting/
 def zero_shot_prompt():
     prompt = """
     Identify all key data elements (KDEs) in the given CIS Docker Benchmark document.
@@ -54,10 +57,9 @@ def zero_shot_prompt():
     """
     return prompt
 
-
-# FUNCTION 4: Create a function that constructs a few-shot prompt to identify
+# FUNCTION 3: Create a function that constructs a few-shot prompt to identify
 # key data elements in the two input documents. Output will be a string.
-# Reference: 
+# Reference: https://www.promptingguide.ai/techniques/fewshot
 def few_shot_prompt():
     prompt = """
     Identify all key data elements (KDEs) in the given CIS Docker Benchmark document.
@@ -84,10 +86,9 @@ def few_shot_prompt():
     """
     return prompt
 
-
 # FUNCTION 6: Create a function that constructs a chain-of-thought prompt to identify
 # key data elements in the two input documents. Output will be a string.
-# Reference: 
+# Reference: https://www.promptingguide.ai/techniques/cot
 def chain_of_thought():
     prompt = """
     Identify all key data elements (KDEs) in the given CIS Docker Benchmark document.
@@ -121,10 +122,20 @@ def chain_of_thought():
     """
     return prompt
 
-# Function to save LLM information and output to a text file
-def save_llm_log(llm_name, prompt, prompt_type, output, log_path):
+# FUNCTION 6: Create a function that automatically collects the output all LLMs and dumps the output in a TEXT file. 
+# The file needs to be formatted as follows:
+# *LLM Name* 
+# ...
+# *Prompt Used*
+# ...
+# *Prompt Type*
+# ...
+# *LLM Output*
+# ...
 
+def save_llm_log(llm_name, prompt, prompt_type, output, log_path):
     with open(log_path, "a") as log:
+        # Syntax reference: https://www.w3schools.com/python/ref_file_write.asp
         log.write("*LLM Name*\n")
         log.write(llm_name + "\n\n")
 
@@ -141,8 +152,15 @@ def save_llm_log(llm_name, prompt, prompt_type, output, log_path):
 
 # FUNCTION 5: Create a function that uses each of the constructed prompts to identify
 # KDEs in the two input documents.
-# This function must use the Gemma-3-1B LLM.
 # One KDE can map to multiple requirements.
+
+# As output, the function will generate a nested dictionary will the following fields:
+# - element1:
+#  - name:
+#  - requirements: 
+#    - req1
+#    - req2 
+#    - req3 
 def get_kdes(document, prompt, prompt_type="zero-shot", log_path=None):
     request_prompt = (
         prompt +
@@ -157,7 +175,12 @@ def get_kdes(document, prompt, prompt_type="zero-shot", log_path=None):
         "\n\nCIS Docker Benchmark Document Section:\n"
         + document
     )
-
+    
+    # This function must use the Gemma-3-1B LLM.
+    # References: https://huggingface.co/blog/proflead/gemma-3-tutorial
+    #             https://discuss.huggingface.co/t/reducing-unwanted-generation-in-gemma-3/148856
+    #             ChatGPT for troubleshooting unanticipated errors during extraction
+    #             https://docs.simplismart.ai/api-reference/inference/gemma3-1B
     gemma_response = ollama.chat(
         model='gemma3:1b',
         format='json',
@@ -184,14 +207,18 @@ def get_kdes(document, prompt, prompt_type="zero-shot", log_path=None):
             content,
             log_path
         )
-
+    # JSON reference: https://docs.python.org/3/library/json.html#json.JSONDecodeError
     try:
         return json.loads(content)
 
     except json.JSONDecodeError as e:
-        print(f"Warning: Invalid JSON returned by Gemma: {e}", flush=True)
+        # Source of flush syntax: https://www.geeksforgeeks.org/python/file-flush-method-in-python/
+        print(f"Warning: Invalid JSON returned by Gemma3: {e}", flush=True)
         print("Skipping this section.", flush=True)
         return {}
+
+# *** Below are helper functions implemented with the assistance of ChatGPT to ensure the extraction process runs smoothly for each Docker Benchmark file. 
+# Additional supplementary Syntax source: https://realpython.com/ref/glossary/helper-function/
 
 # Helper function to extract contents from the provided PDF documents
 def extract_contents(pdf_path):
@@ -205,8 +232,8 @@ def extract_contents(pdf_path):
 
     return doc_text
 
-
-# Helper function to divide document pages into smaller sections
+# Helper function to split pages into smaller sections
+# PyMuPDF source: https://pymupdf.readthedocs.io/en/latest/the-basics.html
 def split_pages(pdf_path, pages_per_section=5):
     doc = pymupdf.open(pdf_path)
     sections = []
@@ -224,8 +251,7 @@ def split_pages(pdf_path, pages_per_section=5):
 
     return sections
 
-
-# Helper function to further break down document text
+# Helper function to further break down text from each doc
 def split_text(doc_text, char_size=2000):
     sects = []
 
@@ -234,8 +260,7 @@ def split_text(doc_text, char_size=2000):
 
     return sects
 
-
-# Helper function that retrieves KDE results altogether
+# Helper function that gets KDE results altogether
 def combine_kdes(all_res):
     combined = {}
 
@@ -271,14 +296,17 @@ def combine_kdes(all_res):
                 }
     return combined
 
-# Function to process document and get KDEs
+# Function to process each document and get their KDEs
 def process_file(pdf_path, prompt, prompt_type="zero-shot"):
+    # Validation purposes
     if not os.path.isfile(pdf_path):
         raise FileNotFoundError(f"Cannot find file: {pdf_path}")
 
     if not pdf_path.lower().endswith(".pdf"):
         raise ValueError("Input file must be a PDF.")
 
+    # References: https://docs.python.org/3/library/time.html
+    #             https://docs.python.org/3/library/hashlib.html
     import time
     import hashlib
 
@@ -287,7 +315,9 @@ def process_file(pdf_path, prompt, prompt_type="zero-shot"):
     doc_text = extract_contents(pdf_path)
     sections = split_text(doc_text)
 
-    # Used to provide checkpoints during extraction
+    # This is to give checkpoints of extracting per section
+    # Assisted with ChatGPT to display "Processing section #/n" on the screen to know the extraction's progress
+    # since the process initially did not display anything. The purpose of this use is to reduce ambiguity.
     prompt_id = hashlib.md5(prompt.encode()).hexdigest()[:6]
 
     filename = os.path.basename(pdf_path).replace(".pdf", "")
@@ -296,7 +326,7 @@ def process_file(pdf_path, prompt, prompt_type="zero-shot"):
 
     os.makedirs("outputs", exist_ok=True)
 
-    # Load previous progress if a checkpoint exists
+    # Load previous progress as long as a checkpoint is established
     if os.path.exists(checkpoint_path):
         with open(checkpoint_path, "r") as f:
             checkpoint = json.load(f)
@@ -320,14 +350,14 @@ def process_file(pdf_path, prompt, prompt_type="zero-shot"):
         all_res[i] = result
         completed.append(i)
 
-        # Save progress
+        # Saves extraction progress
         with open(checkpoint_path, "w") as f:
             json.dump({
                 "results": all_res,
                 "completed": completed
             }, f, indent=2)
 
-        # Save combined results
+        # Save combined results altogether
         current_results = [res for res in all_res if res is not None]
         combined = combine_kdes(current_results)
 
@@ -338,7 +368,9 @@ def process_file(pdf_path, prompt, prompt_type="zero-shot"):
 
     final_res = combine_kdes(all_res)
 
-    # save as YAML file
+    # Save the generated output in a YAML file.
+    # Make sure the file names of the two YAML files include the names of the two input documents. 
+    # For example, sth. like cis-r1-kdes.yaml.
     yaml_path = f"outputs/{filename}-{prompt_id}-kdes.yaml"
 
     with open(yaml_path, "w") as f:
