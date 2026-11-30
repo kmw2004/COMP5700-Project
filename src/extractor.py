@@ -371,6 +371,7 @@ def process_file(pdf_path, prompt, prompt_type="zero-shot"):
     # Save the generated output in a YAML file.
     # Make sure the file names of the two YAML files include the names of the two input documents. 
     # For example, sth. like cis-r1-kdes.yaml.
+    # YAML reference: https://codereview.stackexchange.com/questions/186653/pyyaml-saving-data-to-yaml-files
     yaml_path = f"outputs/{filename}-{prompt_id}-kdes.yaml"
 
     with open(yaml_path, "w") as f:
