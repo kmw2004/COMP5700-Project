@@ -1,0 +1,38 @@
+
+name: Automated Project Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Install Hadolint
+        shell: pwsh
+        run: |
+          Invoke-WebRequest `
+            -Uri "https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-Windows-x86_64.exe" `
+            -OutFile "hadolint.exe"
+
+      - name: Verify Hadolint
+        run: .\hadolint.exe --version
+
+      - name: Run all project tests
+        run: python -m pytest tests -v

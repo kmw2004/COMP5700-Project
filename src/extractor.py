@@ -115,7 +115,7 @@ def chain_of_thought():
 # Function to save LLM information and output to a text file
 def save_llm_log(llm_name, prompt, prompt_type, output, log_path):
 
-    with open(log_path, "a") as log:
+    with open(log_path, "a", encoding="utf-8") as log:
         log.write("*LLM Name*\n")
         log.write(llm_name + "\n\n")
 
@@ -135,6 +135,7 @@ def save_llm_log(llm_name, prompt, prompt_type, output, log_path):
 # This function must use the Gemma-3-1B LLM.
 # One KDE can map to multiple requirements.
 
+
 def get_kdes(document, prompt, prompt_type="zero-shot", log_path=None):
     request_prompt = (
         prompt +
@@ -150,42 +151,65 @@ def get_kdes(document, prompt, prompt_type="zero-shot", log_path=None):
         + document
     )
 
-    gemma_response = ollama.chat(
-        model='gemma3:1b',
-        format='json',
-        options={
-            'temperature': 0.1,
-            'repeat_penalty': 1.1,
-            'num_predict': 512
-        },
-        messages=[
-            {
-                'role': 'user',
-                'content': request_prompt
-            }
-        ]
+    max_attempts = 3
+
+    for attempt in range(max_attempts):
+
+        try:
+            gemma_response = ollama.chat(
+                model="gemma3:1b",
+                format="json",
+                options={
+                    "temperature": 0.1 + (attempt * 0.1),
+                    "repeat_penalty": 1.2,
+                    "num_predict": 2048
+                },
+                messages=[
+                    {
+                        "role": "user",
+                        "content": request_prompt
+                    }
+                ]
+            )
+
+            content = gemma_response["message"]["content"]
+
+            if log_path:
+                save_llm_log(
+                    "Gemma 3:1B",
+                    request_prompt,
+                    prompt_type,
+                    content,
+                    log_path
+                )
+
+            result = json.loads(content)
+
+            if not isinstance(result, dict):
+                raise ValueError("Expected a JSON object")
+
+            return result
+
+        except (
+            ollama.ResponseError,
+            json.JSONDecodeError,
+            ValueError
+        ) as e:
+
+            print(
+                f"Attempt {attempt + 1}/{max_attempts} failed: {e}",
+                flush=True
+            )
+
+            if attempt < max_attempts - 1:
+                print("Retrying section...", flush=True)
+
+    raise RuntimeError(
+        "Gemma failed to extract valid JSON after 3 attempts."
     )
 
-    content = gemma_response['message']['content']
 
-    if log_path:
-        save_llm_log(
-            "Gemma 3:1B",
-            request_prompt,
-            prompt_type,
-            content,
-            log_path
-        )
-
-    try:
-        return json.loads(content)
-
-    except json.JSONDecodeError as e:
-        print(f"Warning: Invalid JSON returned by Gemma: {e}", flush=True)
-        print("Skipping this section.", flush=True)
-        return {}
-
-# Helper function to extract contents from the provided PDF documents
+# Helper function to extract contents from PDF documents
 def extract_contents(pdf_path):
     doc = pymupdf.open(pdf_path)
     doc_text = ""
@@ -196,7 +220,6 @@ def extract_contents(pdf_path):
     doc.close()
 
     return doc_text
-
 
 # Helper function to divide document pages into smaller sections
 def split_pages(pdf_path, pages_per_section=5):
@@ -295,7 +318,7 @@ def process_file(pdf_path, prompt, prompt_type="zero-shot"):
 
     # Load previous progress if a checkpoint exists
     if os.path.exists(checkpoint_path):
-        with open(checkpoint_path, "r") as f:
+        with open(checkpoint_path, "r", encoding="utf-8") as f:
             checkpoint = json.load(f)
 
         all_res = checkpoint["results"]
@@ -318,7 +341,7 @@ def process_file(pdf_path, prompt, prompt_type="zero-shot"):
         completed.append(i)
 
         # Save progress after every section
-        with open(checkpoint_path, "w") as f:
+        with open(checkpoint_path, "w", encoding="utf-8") as f:
             json.dump({
                 "results": all_res,
                 "completed": completed
@@ -330,7 +353,7 @@ def process_file(pdf_path, prompt, prompt_type="zero-shot"):
 
         partial_path = f"outputs/{filename}-{prompt_id}-partial.json"
 
-        with open(partial_path, "w") as f:
+        with open(partial_path, "w", encoding="utf-8") as f:
             json.dump(combined, f, indent=2)
 
     final_res = combine_kdes(all_res)
@@ -338,7 +361,7 @@ def process_file(pdf_path, prompt, prompt_type="zero-shot"):
     # save as YAML file
     yaml_path = f"outputs/{filename}-{prompt_id}-kdes.yaml"
 
-    with open(yaml_path, "w") as f:
+    with open(yaml_path, "w", encoding="utf-8") as f:
     	yaml.dump(final_res, f, sort_keys=False)
 
     print(f"YAML saved at: {yaml_path}")

@@ -10,10 +10,10 @@ def load_yaml_files(file1, file2):
     if not os.path.isfile(file2):
         raise FileNotFoundError(f"Cannot find file: {file2}")
 
-    with open(file1, "r") as f:
+    with open(file1, "r", encoding="utf-8") as f:
         data1 = yaml.safe_load(f)
 
-    with open(file2, "r") as f:
+    with open(file2, "r", encoding="utf-8") as f:
         data2 = yaml.safe_load(f)
 
     return data1, data2
@@ -26,7 +26,7 @@ def compare_names(data1, data2, output_path):
     only_in_file1 = names1 - names2
     only_in_file2 = names2 - names1
 
-    with open(output_path, "w") as f:
+    with open(output_path, "w", encoding="utf-8") as f:
         if not only_in_file1 and not only_in_file2:
             f.write("NO DIFFERENCES IN REGARDS TO ELEMENT NAMES\n")
         else:
@@ -66,7 +66,7 @@ def compare_requirements(data1, data2, output_path):
                 "only_in_file2": req2 - req1
             }
 
-    with open(output_path, "w") as f:
+    with open(output_path, "w", encoding="utf-8") as f:
         if not differences:
             f.write("NO DIFFERENCES IN REGARDS TO ELEMENT REQUIREMENTS\n")
         else:

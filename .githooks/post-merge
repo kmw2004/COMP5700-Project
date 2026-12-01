@@ -1,0 +1,12 @@
+
+#!/bin/sh
+
+echo "Running automated project tests..."
+
+if [ -f ".venv/Scripts/python.exe" ]; then
+    .venv/Scripts/python.exe -m pytest tests -v
+elif [ -f ".venv/bin/python" ]; then
+    .venv/bin/python -m pytest tests -v
+else
+    python -m pytest tests -v
+fi
