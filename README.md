@@ -7,7 +7,7 @@ Due: December 1, 2026 @ 11:59PM (CST)
 - **AU Email:** kmw0168@auburn.edu  
 - **Contributions:** Task 1 & Task 2  
 
-**Member 2:** Colin  
-- **Student ID:**
-- **AU Email:**
+**Member 2:** Colin Loosier
+- **Student ID:** 904321833
+- **AU Email:** crl0077@auburn.edu
 - **Contributions:** Task 3 & Task 4  
