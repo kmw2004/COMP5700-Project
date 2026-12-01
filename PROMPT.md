@@ -2,7 +2,7 @@ This Markdown file contains three sections of the following prompt types: zero-s
 
 The following prompt types are explained in detail below along with how they are used in Task 1's source code extractor.py.
 
-1. Zero-shot Prompt
+**1. Zero-shot Prompt**
 Prompt: 
 Identify all key data elements (KDEs) in the given CIS Docker Benchmark document.
 
@@ -14,11 +14,11 @@ Return results in this particular structure:
 - name
 - requirements
 
-Key Rule: List KDEs and requirements within the scope of the CIS Docker Benchmark document. Do not generate any KDE or requirement information that the document does not mention. Provide information explicitly discussed in the given Docker document.
+**Key Rule:** List KDEs and requirements within the scope of the CIS Docker Benchmark document. Do not generate any KDE or requirement information that the document does not mention. Provide information explicitly discussed in the given Docker document.
 
 This prompt was used as a function called zero_shot_prompt() in extractor.py.
 
-2. Few-shot Prompt
+**2. Few-shot Prompt**
 Prompt:
 
 Identify all key data elements (KDEs) in the given CIS Docker Benchmark document.
@@ -35,7 +35,7 @@ requirements:
 - Example req1
 - Example req2
 
-Key Rule: List KDEs and requirements within the scope of the CIS Docker Benchmark document. Do not generate any KDE or requirement that the document does not mention. Provide information explicitly discussed in the given Docker document.
+**Key Rule:** List KDEs and requirements within the scope of the CIS Docker Benchmark document. Do not generate any KDE or requirement that the document does not mention. Provide information explicitly discussed in the given Docker document.
 
 This prompt was used as a function called few_shot_prompt() in extractor.py.
 
@@ -53,13 +53,13 @@ For each KDE:
 - Give its name.
 - Provide all relevant requirements.
 
-Results should be returned in the structure below:
-name:
+Results should be returned in the structure below:  
+name:  
 requirements:
 - req1
 - req2
 - req3
 
-Key Rule: List KDEs and requirements within the scope of the CIS Docker Benchmark document. Do not generate any KDE or requirement information that the document does not mention. Provide information explicitly discussed in the given Docker document.
+**Key Rule:** List KDEs and requirements within the scope of the CIS Docker Benchmark document. Do not generate any KDE or requirement information that the document does not mention. Provide information explicitly discussed in the given Docker document.
 
 This prompt was used as a function called chain_of_thought() in extractor.py.
