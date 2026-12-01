@@ -13,7 +13,7 @@ Due: December 1, 2026 @ 11:59PM (CST)
 - **Contributions:** Task 3 & Task 4  
 # LLM Used
 **Gemma3-1b** (Task 1-Extractor) used to detect KDEs and requirements from the CIS Docker Benchmark documents
-#Project Description
+# Project Description
 **General process**: Analyzing modifications and comparisons of the CIS Docker Benchmark documents by examining Key Data Elements (KDEs) and requirements and extracted data to further identify differences.  
 Four tasks are carried out in this project, starting with:  
 - **Extractor**- Extracts KDEs and requirements information from the input documents using three prompt types: zero-shot, few-shot, and chain-of-thought. YAML files are outputted here.  
