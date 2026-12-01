@@ -43,22 +43,22 @@ This prompt was used as a function called few_shot_prompt() in extractor.py.
 Prompt:
 Identify all key data elements (KDEs) in the given CIS Docker Benchmark document.
 
-Provided below are simple steps to follow in explicitly detecting KDEs that are discussed in the document.
-a) Identify potential KDEs mentioned.
-b) Search for relevant requirements associated with each KDE.
-c) For each requirement, verify that each is supported by the document.
-d) Remove any discrepancies such as duplicates for well-structured results.
+Provided below are simple steps to follow in explicitly detecting KDEs that are discussed in the document.  
+a) Identify potential KDEs mentioned.  
+b) Search for relevant requirements associated with each KDE.  
+c) For each requirement, verify that each is supported by the document.  
+d) Remove any discrepancies such as duplicates for well-structured results.  
 
 For each KDE:
 - Give its name.
 - Provide all relevant requirements.
 
 Results should be returned in the structure below:  
-name:  
-requirements:
-- req1
-- req2
-- req3
+- name:  
+- requirements:
+  - req1
+  - req2
+  - req3
 
 **Key Rule:** List KDEs and requirements within the scope of the CIS Docker Benchmark document. Do not generate any KDE or requirement information that the document does not mention. Provide information explicitly discussed in the given Docker document.
 
