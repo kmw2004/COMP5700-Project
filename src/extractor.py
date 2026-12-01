@@ -1,6 +1,6 @@
 # Task-1: Extractor
 # The author, Kumi Weilbacher acknowledges the use of ChatGPT which was created by OpenAI 
-# to assist with additional helper functions provided in the code below (lines 222-) as a way to ensure
+# to assist with additional helper functions provided in the code below (lines 224-369) as a way to ensure
 # the extraction process proceeds smoothly given the number of pages per document along with
 # adding checkpoints to view progress of the extraction (lines 308-367), and also miscellaneous syntax.
 
