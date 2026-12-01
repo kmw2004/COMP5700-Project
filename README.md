@@ -63,10 +63,6 @@ Make sure Ollama is running before continuing.
 
 Download Hadolint 2.15.1 for Windows, rename the downloaded file to hadolint.exe, and place it in the project root directory.
 
-Verify the installation:
-
-.\hadolint.exe --version
-
 ### Step 7: Add the Required Project Files
 
 Download the instructor-provided benchmark PDFs and place them in the project root directory.
@@ -81,13 +77,9 @@ Extract the provided dockerfiles.zip dataset into a folder named dockerfiles in 
 
 .\.venv\Scripts\python.exe -m pytest tests -v
 
-Verify that all unit tests pass.
-
 ### Step 9: Enable Automatic Local Testing
 
 git config core.hooksPath .githooks
-
-This enables automated unit testing following Git pulls that perform a merge.
 
 ### Step 10: Create a Small Validation Dataset
 
@@ -138,31 +130,6 @@ Move-Item .\outputs "..\outputs-backup-$(Get-Date -Format yyyyMMdd-HHmmss)"
 Alternatively, run the Python program:
 
 .\.venv\Scripts\python.exe main.py docker-cis-v0.pdf docker-cis-v1.pdf dockerfiles
-
-The complete dataset scan may take several hours.
-
-### Step 14: Verify the Generated Results
-
-The generated results can be found in the following directories:
-
-- outputs/zero-shot/
-- outputs/few-shot/
-- outputs/chain-of-thought/
-
-View the generated CSV files using the following commands:
-
-Get-Content .\outputs\zero-shot\results.csv -TotalCount 5
-
-Get-Content .\outputs\few-shot\results.csv -TotalCount 5
-
-Get-Content .\outputs\chain-of-thought\results.csv -TotalCount 5
-
-Each CSV file should contain the following four columns:
-
-- FilePath
-- DefaultSeverity
-- RULEID
-- COUNT
 
 ### Step 15: Verify Automated Testing Through GitHub
 
