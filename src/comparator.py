@@ -76,7 +76,6 @@ def compare_requirements(data1, data2, output_path):
             f.write("NO DIFFERENCES IN REGARDS TO ELEMENT REQUIREMENTS\n")
         else:
             for name in sorted(differences):
-                f.write(f"{name}\n")
 
                 for req in sorted(differences[name]["only_in_file1"]):
                     f.write(f"{name},{req}\n")

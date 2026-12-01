@@ -1,0 +1,238 @@
+Only in File 1:
+2.15
+2.16
+2.18
+2.7
+2.8
+5.21 Ensure that the host's UTS namespace is not shared
+5.22 Ensure that the default seccomp profile is not Disabled
+5.23 Ensure that docker exec commands are not used with the privileged option
+5.24 Ensure that docker exec commands are not used with the user=root option
+5.25 Ensure that cgroup usage is confirmed
+5.26 Ensure that the container is restricted from acquiring additional privileges
+5.27 Ensure that container health is checked at runtime
+5.28 Ensure that Docker commands always make use of the latest version of their image
+5.29 Ensure that the PIDs cgroup limit is used
+5.30 Ensure that Docker's default bridge "docker0" is not used
+Access Control Lists
+Audit
+Audit /etc/default/docker
+Audit /etc/docker
+Audit /usr/bin/containerd-shim-runc-v1
+Audit Rules
+Auditctl
+Auss Storage Driver
+Base Device Size
+CIS Security Assessment
+CPUShares
+Capability 2
+Centralize Audit Logs
+Centralized Logging
+Container Port
+Container Privilege Restriction
+Container Runtime
+Container Security Profile
+Container Sprawl
+Containerd Shim Runc
+Containerd Socket File Ownership
+Daemon JSON
+Daemon.json File Permissions
+Docker Build Secret Information
+Docker Daemon Access
+Docker Daemon Audit
+Docker Daemon Configuration Files
+Docker Daemon Logging Level
+Docker Daemon.json File Permissions
+Docker Engine v20.10
+Docker Exec
+Docker File Ownership
+Docker Host Configuration
+Docker Network Bridge
+Docker Registry Certificate File Permissions
+Docker Run --read-only
+Docker Service File Permissions
+Docker Socket File Permissions
+Docker Socket Ownership
+Docker User-Defined Networks
+Docker daemon
+Experimental Features
+Firewall
+Hardened Container Host
+HealthCheck Command
+Image Scan
+Image Sprawl
+Image Tagging
+Insecure Registries
+Level 1 - Docker - Linux
+Management Plane
+Memory
+Network Restriction
+Network Segmentation
+PIDs Limit
+PathOnHost
+Port-Level Access Control
+Privileged Container
+Privileged Port Mapping
+Process Namespace Isolation
+Read-Only Root Filesystem
+Registry Certificate File Permissions
+Remove setuid and setgid permissions
+Root CA Certificate Rotation
+SSH Server
+Secrets Management
+Secure Content Trust
+Separate Partition
+Swarm Autolock
+Swarm Overlay Networks
+Sysconfig/Docker File Permissions
+TLS Verification
+UTSHost
+UTS_namespace
+Ulimit Configuration
+User
+Version Control
+apparmor_profile
+cgroup Usage
+cgroup_overwriting
+cgroup_usage
+container_health
+docker_socket
+host_user_namespaces
+node
+on-failure
+seccomp profile
+seccomp_profile
+selinux_security_options
+swarm_manager_auto_lock
+ulimit
+useradd
+
+Only in File 2:
+5.1 Ensure that the host's network namespace is not shared
+5.11 Ensure that the memory usage for containers is limited
+5.12 Ensure that CPU priority is set appropriately on containers
+5.13 Ensure that the container's root filesystem is mounted as read only
+5.14 Ensure that incoming container traffic is bound to a specific host interface
+5.15 Ensure that the 'on-failure' container restart policy is set to '5'
+5.16 Ensure that the host's process namespace is not shared
+5.17 Ensure that the host's IPC namespace is not shared
+5.18 Ensure that host devices are not directly exposed to containers
+5.19 Ensure that the default ulimit is overwritten at runtime if needed
+Administrator Accounts
+Allowlist Authorized Software
+Application Whitelisting
+Audit /etc/containerd/config.toml
+Audit /run/containerd
+Audit /usr/bin/containerd-shim-runc-v2
+Audit Logging
+CHOWN
+CPU Sharing
+CPU priority
+Container Data Volume
+Container Health Check
+Container Image Security
+Container Isolation
+Container Network Namespace
+Container Network Security
+Container Resource Management
+Container Root Filesystem Read-Only
+Container Runtime Security
+Container sprawl
+Containerd Socket Permissions
+Controlled Use of Administrative Privileges
+DAC_OVERRIDE
+Daemon.json File Ownership
+Data Persistence
+Default Docker seccomp profile
+Deploy Port-Level Access Control
+Device Permissions
+Docker
+Docker Audit Configuration
+Docker Bridge
+Docker Cluster Certificate Rotation
+Docker Configuration
+Docker Daemon
+Docker Daemon File Ownership
+Docker Daemon Hardening
+Docker Daemon JSON File Permissions
+Docker Daemon Service File Permissions
+Docker Docker Server Certificate Key File Permissions
+Docker Engine
+Docker Image Versioning
+Docker Registry Certificate Files
+Docker Secret Management
+Docker Security Operations
+Docker Swarm Configuration
+Docker Swarm Overlay Network Encryption
+Docker Swarm Overlay Networks
+Docker Version Update
+Docker socket file permissions
+Docker's Ulimit Overwrite Policy
+Ensure insecure registries are not used (Manual)
+FOWNER
+FSETID
+Host Device Exposure
+Host User Namespaces
+IG 1 - Establish an Access Granting Process
+IG 2 - IG 2 - Control
+IG 3 - v8 - Establish an Access Granting Process
+Image Scanning
+Image Tag
+Iptables Configuration
+KILL
+Linux Kernel Capabilities
+Log Level
+MKNOD
+Manager Node
+Manual
+Memory usage limit
+NET_BIND_SERVICE
+Network Traffic Restriction
+NetworkMode
+NetworkSettings
+Overlay Network
+PID Mode
+PIDs cgroup Limit
+Port Mapping
+PortMapping
+Privilege Ports
+Privileged Containers
+Restrict Administrator Privileges to Dedicated Administrator Accounts
+Root Filesystem Read-Only
+SELinux
+SETFCAP
+SETPID
+SSH Daemon
+SSH Duration
+SSH Duration Limit
+SYS_CHROOT
+Seccomp Profile
+Security Assessment
+Security Hardening of Containers
+Security Patches
+Security Scan
+Separate Partition for Docker Files
+Setuid/Setgid Permissions Removal
+Shimrunc-v1/v2
+Swarm Manager
+Swarm Manager Auto-Lock
+Swarm Manager Configuration
+Syslog
+TLS Authentication
+USER
+Ulimit Overwrite
+Ulimit Restrictions
+User Namespace Remapping
+UsernsMode
+Volume Plugin
+Vulnerability Assessment Tool
+auditctl
+aufs storage driver
+cgroup-parent
+containerd-shim
+docker history <IMAGE ID>
+docker images
+docker.sock
+privileged ports
+v7
+v8
