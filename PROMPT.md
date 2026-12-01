@@ -2,7 +2,7 @@ This Markdown file contains three sections of the following prompt types: zero-s
 
 The following prompt types are explained in detail below along with how they are used in Task 1's source code extractor.py.
 
-**1. Zero-shot Prompt**
+**1. Zero-shot Prompt**  
 Prompt: 
 Identify all key data elements (KDEs) in the given CIS Docker Benchmark document.
 
@@ -18,7 +18,7 @@ Return results in this particular structure:
 
 This prompt was used as a function called zero_shot_prompt() in extractor.py.
 
-**2. Few-shot Prompt**
+**2. Few-shot Prompt**  
 Prompt:
 
 Identify all key data elements (KDEs) in the given CIS Docker Benchmark document.
@@ -39,7 +39,7 @@ requirements:
 
 This prompt was used as a function called few_shot_prompt() in extractor.py.
 
-3. Chain-of-Thought Prompt
+**3. Chain-of-Thought Prompt**  
 Prompt:
 Identify all key data elements (KDEs) in the given CIS Docker Benchmark document.
 
