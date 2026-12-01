@@ -46,7 +46,8 @@ class TestComparator(unittest.TestCase):
             "element1": {"name": "Container Security", "requirements": []},
             "element2": {"name": "Audit Logging", "requirements": []}
         }
-        with tempfile.NamedTemporaryFile(mode="r+", suffix=".txt") as output:
+
+        with tempfile.NamedTemporaryFile(mode="r+", suffix=".txt", delete_on_close=False) as output:
             result = compare_names(data1, data2, output.name)
 
             output.seek(0)
@@ -73,7 +74,7 @@ class TestComparator(unittest.TestCase):
             }
         }
 
-        with tempfile.NamedTemporaryFile(mode="r+", suffix=".txt") as output:
+        with tempfile.NamedTemporaryFile(mode="r+", suffix=".txt", delete_on_close=False) as output:
             result = compare_requirements(data1, data2, output.name)
 
             output.seek(0)
@@ -108,8 +109,8 @@ class TestComparator(unittest.TestCase):
             }
         }
 
-        with tempfile.NamedTemporaryFile(mode="r+", suffix=".txt") as names_output, \
-             tempfile.NamedTemporaryFile(mode="r+", suffix=".txt") as requirements_output:
+        with tempfile.NamedTemporaryFile(mode="r+", suffix=".txt", delete_on_close=False) as names_output, \
+             tempfile.NamedTemporaryFile(mode="r+", suffix=".txt", delete_on_close=False) as requirements_output:
 
             result_names = compare_names(data1, data2, names_output.name)
             result_requirements = compare_requirements(

@@ -134,8 +134,8 @@ def chain_of_thought():
 # ...
 
 def save_llm_log(llm_name, prompt, prompt_type, output, log_path):
-    with open(log_path, "a") as log:
         # Syntax reference: https://www.w3schools.com/python/ref_file_write.asp
+    with open(log_path, "a", encoding="utf-8") as log:
         log.write("*LLM Name*\n")
         log.write(llm_name + "\n\n")
 
@@ -154,6 +154,7 @@ def save_llm_log(llm_name, prompt, prompt_type, output, log_path):
 # KDEs in the two input documents.
 # One KDE can map to multiple requirements.
 
+
 # As output, the function will generate a nested dictionary will the following fields:
 # - element1:
 #  - name:
@@ -161,6 +162,8 @@ def save_llm_log(llm_name, prompt, prompt_type, output, log_path):
 #    - req1
 #    - req2 
 #    - req3 
+
+
 def get_kdes(document, prompt, prompt_type="zero-shot", log_path=None):
     request_prompt = (
         prompt +
@@ -181,41 +184,62 @@ def get_kdes(document, prompt, prompt_type="zero-shot", log_path=None):
     #             https://discuss.huggingface.co/t/reducing-unwanted-generation-in-gemma-3/148856
     #             ChatGPT for troubleshooting unanticipated errors during extraction
     #             https://docs.simplismart.ai/api-reference/inference/gemma3-1B
-    gemma_response = ollama.chat(
-        model='gemma3:1b',
-        format='json',
-        options={
-            'temperature': 0.1,
-            'repeat_penalty': 1.1,
-            'num_predict': 512
-        },
-        messages=[
-            {
-                'role': 'user',
-                'content': request_prompt
-            }
-        ]
+    max_attempts = 3
+
+    for attempt in range(max_attempts):
+
+        try:
+            gemma_response = ollama.chat(
+                model="gemma3:1b",
+                format="json",
+                options={
+                    "temperature": 0.1 + (attempt * 0.1),
+                    "repeat_penalty": 1.2,
+                    "num_predict": 2048
+                },
+                messages=[
+                    {
+                        "role": "user",
+                        "content": request_prompt
+                    }
+                ]
+            )
+
+            content = gemma_response["message"]["content"]
+
+            if log_path:
+                save_llm_log(
+                    "Gemma 3:1B",
+                    request_prompt,
+                    prompt_type,
+                    content,
+                    log_path
+                )
+
+            result = json.loads(content)
+
+            if not isinstance(result, dict):
+                raise ValueError("Expected a JSON object")
+
+            return result
+
+        except (
+            ollama.ResponseError,
+            json.JSONDecodeError,
+            ValueError
+        ) as e:
+
+            print(
+                f"Attempt {attempt + 1}/{max_attempts} failed: {e}",
+                flush=True
+            )
+
+            if attempt < max_attempts - 1:
+                print("Retrying section...", flush=True)
+
+    raise RuntimeError(
+        "Gemma failed to extract valid JSON after 3 attempts."
     )
-
-    content = gemma_response['message']['content']
-
-    if log_path:
-        save_llm_log(
-            "Gemma 3:1B",
-            request_prompt,
-            prompt_type,
-            content,
-            log_path
-        )
-    # JSON reference: https://docs.python.org/3/library/json.html#json.JSONDecodeError
-    try:
-        return json.loads(content)
-
-    except json.JSONDecodeError as e:
-        # Source of flush syntax: https://www.geeksforgeeks.org/python/file-flush-method-in-python/
-        print(f"Warning: Invalid JSON returned by Gemma3: {e}", flush=True)
-        print("Skipping this section.", flush=True)
-        return {}
 
 # *** Below are helper functions implemented with the assistance of ChatGPT to ensure the extraction process runs smoothly for each Docker Benchmark file. 
 # Additional supplementary Syntax source: https://realpython.com/ref/glossary/helper-function/
@@ -328,7 +352,7 @@ def process_file(pdf_path, prompt, prompt_type="zero-shot"):
 
     # Load previous progress as long as a checkpoint is established
     if os.path.exists(checkpoint_path):
-        with open(checkpoint_path, "r") as f:
+        with open(checkpoint_path, "r", encoding="utf-8") as f:
             checkpoint = json.load(f)
 
         all_res = checkpoint["results"]
@@ -350,8 +374,10 @@ def process_file(pdf_path, prompt, prompt_type="zero-shot"):
         all_res[i] = result
         completed.append(i)
 
-        # Saves extraction progress
-        with open(checkpoint_path, "w") as f:
+
+        # Save progress after every section
+        with open(checkpoint_path, "w", encoding="utf-8") as f:
+
             json.dump({
                 "results": all_res,
                 "completed": completed
@@ -363,7 +389,7 @@ def process_file(pdf_path, prompt, prompt_type="zero-shot"):
 
         partial_path = f"outputs/{filename}-{prompt_id}-partial.json"
 
-        with open(partial_path, "w") as f:
+        with open(partial_path, "w", encoding="utf-8") as f:
             json.dump(combined, f, indent=2)
 
     final_res = combine_kdes(all_res)
@@ -374,7 +400,7 @@ def process_file(pdf_path, prompt, prompt_type="zero-shot"):
     # YAML reference: https://codereview.stackexchange.com/questions/186653/pyyaml-saving-data-to-yaml-files
     yaml_path = f"outputs/{filename}-{prompt_id}-kdes.yaml"
 
-    with open(yaml_path, "w") as f:
+    with open(yaml_path, "w", encoding="utf-8") as f:
     	yaml.dump(final_res, f, sort_keys=False)
 
     print(f"YAML saved at: {yaml_path}")

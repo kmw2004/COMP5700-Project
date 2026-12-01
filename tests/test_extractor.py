@@ -71,7 +71,7 @@ class TestExtractor(unittest.TestCase):
         
     # References FUNCTION 6 from extractor.py
     def test_save_llm_log(self):
-        with tempfile.NamedTemporaryFile(mode="r+", suffix=".txt") as log_file:
+        with tempfile.NamedTemporaryFile(mode="r+", suffix=".txt", delete_on_close=False) as log_file:
             save_llm_log(
                 "Gemma 3:1B",
                 "Test prompt",

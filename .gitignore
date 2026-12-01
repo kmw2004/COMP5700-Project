@@ -1,2 +1,12 @@
+dockerfiles/
+dockerfiles_validation/
+batch_test.json
+sample_dockerfiles/
+sample_rules.txt
+docker-cis-*.pdf
+.venv/
 __pycache__/
 *.pyc
+.pytest_cache/
+build/
+hadolint.exe
