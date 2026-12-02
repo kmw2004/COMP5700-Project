@@ -1,0 +1,172 @@
+Only in File 1:
+Access Control Lists
+Allowlist Authorized Software
+Application Whitelisting
+Audit /etc/default/docker
+Audit /etc/docker
+Audit /usr/bin/containerd-shim
+Audit Log Management Process
+Auss Storage Driver
+Authorization Plugin
+Authorized Software
+Base Device Size
+CA Certificates
+CIS Docker Benchmark
+CIS Docker Benchmark Recommendation
+CPU Shares
+CapDrop Capability
+Configure data access control lists
+Container ID
+Container Image Scanning
+Container Port
+Container Root Filesystem Read-Only
+Container Sprawl Mitigation
+Containerd Shim Runc
+Daemon JSON
+Docker Audit Configuration
+Docker Build Secret Information
+Docker Command Version Control
+Docker Container
+Docker Daemon Auditing
+Docker Daemon Binding
+Docker Daemon Configuration Files
+Docker Engine v20.10
+Docker Exec
+Docker Exec Options
+Docker Inspect
+Docker Port-Level Access Control
+Docker Run
+Docker Server Certificate File Ownership
+Docker Server Certificate Key File Ownership
+Docker Socket File Ownership
+Docker Storage Directory
+Docker User-Defined Networks
+Ensure insecure registries are not used (Manual)
+Ensure setuid and setgid permissions are removed (Manual)
+Host Device Access
+Host Namespace Sharing
+Image sprawl
+Level 2 - Docker - Linux
+Memory Limit
+NET_RAW capability
+Network Namespace Sharing
+PID Namespace
+PIDs cgroup limit
+Privilege Restriction
+Process Namespace
+RUN
+Separate Partition for Containers
+Ulimit Limits
+User
+privileged container
+privileged port mapping
+shim-runc-v2
+ulimit
+
+Only in File 2:
+Administrator Accounts
+Audit /etc/containerd/config.toml
+Audit /usr/bin/containerd-shim-runc-v2
+Audit Configuration
+Audit Logging
+Auditd
+Authorized Scripts
+Automated Assessment
+COPY
+CPU Sharing
+Cgroup Usage Confirmation
+Container Image Security
+Container Network Namespace
+Container Security Profile
+Container Sprawl
+Containerd Socket
+Daemon.json File
+Daemon.json File Permissions
+Default Docker File Permissions
+Deploy Port-Level Access Control
+Docker Daemon File Ownership
+Docker Daemon Hardening
+Docker Daemon Level
+Docker Daemon Log Level
+Docker Daemon Ulimit
+Docker Exec Commands
+Docker History
+Docker Host Resource Management
+Docker Image Versions
+Docker Kernel Capabilities
+Docker Logging Driver
+Docker Network
+Docker Registry
+Docker Registry Certificates
+Docker Root Directory
+Docker Security Operations
+Docker Server Certificate File
+Docker Server Certificate Key File Permissions
+Docker Shared-Storage Volume Plugin
+Docker Socket File
+Docker Socket Mounts
+Docker Swarm Node Certificates
+Docker Unix Socket
+Docker User Namespaces
+Docker Userland Proxy
+Docker Version
+Docker Version Update
+Docker shim-runc
+Ensure Content trust for Docker is Enabled
+Ensure all signed artifacts are validated
+Ensure containers use only trusted base images
+Ensure images are scanned and rebuilt to include security patches
+Ensure only verified packages are installed
+Ensure secrets are not stored in Dockerfiles
+Ensure setuid and setgid permissions are removed
+Ensure that COPY is used instead of ADD in Dockerfiles
+Ensure that HEALTHCHECK instructions have been added to container images
+Ensure that a user for the container has been created
+Ensure unnecessary packages are not installed in the container
+Ensure update instructions are not used alone in Dockerfiles
+Host Device
+Host Device Exposure
+Live Restore
+Logging Level Set
+Maintain Secure Images
+Manage Access Control for Remote Assets
+Manual
+Master Image
+NET_RAW
+Network Security
+Network Traffic Restriction
+Operational Security
+Overlay Network
+Port Mapping Restrictions
+Process Namespace Isolation
+ReadonlyRootfs
+Registry Certificate File
+Registry Security
+Root CA Certificate
+Root Filesystem Read-Only Mode
+SELinux
+SSH Dependant Restart Policy
+SSH Dependant Rules
+SSH Draining
+Secure Container Runtime Configuration
+Separate partition for containers
+Supply Chain Security
+Swarm Manager
+Swarm Mode
+Sysconfig/Docker File Permissions
+TLS Authentication for Docker Daemon
+TLS CA Certificate File
+Ulimit Overwrite
+User Accounts
+User Namespace Remapping
+UsernsMode
+Vulnerability Scanning Tools
+aufs
+cgroup
+cgroup usage
+docker.sock
+iptables Configuration
+privileged ports
+user
+v7
+v8

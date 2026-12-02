@@ -1,0 +1,187 @@
+Only in File 1:
+Allowlist Authorized Software
+AppArmor Profile
+Application Whitelisting
+Audit /etc/default/docker
+Audit /etc/docker
+Audit /run/containerd
+Authorized Software
+Base Device Size
+Bind Propagation Mode
+CA Certificates
+CIS Docker Benchmark
+CIS Docker Benchmark Recommendation
+CIS Security Assessment
+CPU Shares
+CapDrop Capability
+Configure data access control lists
+Container Health Checks
+Container ID
+Container Image Scanning
+Container Port
+Container Root Filesystem Read-Only
+Container Security
+Container Sprawl Mitigation
+Containerd Shim Runc
+Containerd Socket File Permissions
+Controlled Use of Administrative Privileges
+Daemon JSON
+Docker Audit Configuration
+Docker Build Secret Information
+Docker Command Version Control
+Docker Container
+Docker Content Trust
+Docker Daemon
+Docker Daemon Auditing
+Docker Daemon Binding
+Docker Daemon Configuration Files
+Docker Engine v20.10
+Docker Exec Options
+Docker Images
+Docker Inspect
+Docker Port-Level Access Control
+Docker Run
+Docker Server Certificate
+Docker Server Certificate File Ownership
+Docker Server Certificate Key File Ownership
+Docker Storage Directory
+Docker User-Defined Networks
+Docker daemon configuration
+Ensure insecure registries are not used (Manual)
+Ensure setuid and setgid permissions are removed (Manual)
+Establish Secure Configurations
+Establish and Maintain a Secure Configuration Process
+Host Device Access
+Host Namespace Sharing
+Image sprawl
+Level 2 - Docker - Linux
+Linux Kernel Capabilities
+Memory Limit
+NET_RAW capability
+Network Namespace Sharing
+No New Privileges
+PIDs cgroup limit
+Port Mapping
+Privilege Restriction
+Process Namespace
+RUN
+SELinux Security Options
+SSH Duration
+Separate Partition for Containers
+Swarm Manager Auto-Lock Key
+UTSMode
+Ulimit Limits
+User
+privileged container
+privileged port mapping
+shim-runc-v2
+
+Only in File 2:
+Audit /etc/containerd/config.toml
+Audit /usr/bin/containerd-shim-runc-v1
+Audit Rule
+Authorized Scripts
+Base Images
+Bind Mount Propagation Mode
+Build Kit Remediation
+CIS Benchmark Recommendation
+CIS Configuration Assessment Tool (CIS-CAT® Pro Assessor)
+CIS Controls v7 IG 2 Mapped
+CIS Docker Engine vNext
+CIS-CAT Automated Assessment
+COPY
+Cgroup Usage
+Container Isolation
+Container Lifecycle Management
+Container Linking
+Container Management Tools
+Container Networking
+Container Orchestration (Kubernetes)
+Container Partition
+Container Runtime Configuration
+Container Size
+ContainerD
+Containerd Shim Runc v2
+Containerd Socket
+Containerd Socket File Ownership
+Content Trust
+Controlled Access Based on the Need to Know
+Custom Networks
+Daemon.json File Ownership
+Deploy Port-Level Access Control
+Detailed Logging
+Devicemapper Storage Driver
+Docker Audit Rule
+Docker Benchmark
+Docker Container Configuration
+Docker Daemon Audit
+Docker Daemon Audit Rules
+Docker Daemon Configuration
+Docker Daemon Log Level
+Docker Directory Permissions
+Docker History
+Docker Host Resource Management
+Docker Image Registry
+Docker Image Versions
+Docker Network
+Docker Registry Certificate
+Docker Secrets Management
+Docker Security Operations
+Docker Server Certificate File
+Docker Shared-Storage Volume Plugin
+Docker Socket File
+Docker Storage
+Docker Swarm Overlay Networks
+Docker Swarm Root CA Certificate
+Docker Unix Socket
+Docker daemon
+Dockerfile
+Establish and Maintain a Secure Network Architecture
+File Permissions
+Guidance Items
+Host Device
+IG 1 IG 2 IG 3
+Image Scanning
+Image Sprawl
+Image Versioning
+Internal Only - General Impact Statement
+Key Rotation
+Level 1 - Docker - Linux
+Live Restore
+Maintain secure images
+Management Plane Traffic Separation
+Manager Node
+Manual
+NET_RAW
+Node Certificates Rotation
+Overlay Networks
+Privileged Ports
+Process Namespace Isolation
+ReadonlyRootfs
+Registry Certificate File Ownership
+Resource Limits
+SELinux
+Secure Secrets Storage
+Securely Store Master Images
+Security Best Practices
+Signed Artifact Validation
+Swarm Manager Auto Lock Key
+Swarm Manager Auto-Lock
+Swarm Overlay Networks
+SysConfig Docker File Permissions
+TLS Authentication
+TLS CA Certificate File
+TLS CA Certificate File Ownership
+UTS Namespace
+User Account Management
+Userland Proxy
+Verified Package Installation
+Verify That Acquired Software is Still Supported
+cgroup
+cgroup-parent
+daemon.json File Permissions
+docker images
+docker.sock
+user
+v7
+v8

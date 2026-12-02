@@ -1,0 +1,158 @@
+Only in File 1:
+Access Control Lists
+Audit /etc/default/docker
+Audit /etc/docker
+Audit /etc/docker/daemon.json
+Audit Configuration
+Audit Rule for /usr/bin/containerd
+Audit Rule for docker.socket
+Auditd Configuration
+Auss Storage Driver
+Authorized Software
+Automated Configuration
+Base Device Size
+CA Certificate Rotation
+CPU Shares
+Centralize Audit Logs
+Container Health Check
+Container Port
+Container Root Filesystem Read-Only
+Containerd Shim Runc
+Containerd Socket File Ownership
+DOCKER_CONTENT_TRUST
+Daemon JSON
+Daemon.json File
+Daemon.json File Ownership
+Daemon.json File Permissions
+Device Configuration
+Docker Build Secret Information
+Docker Capabilities
+Docker Container
+Docker Daemon Access
+Docker Daemon Configuration
+Docker Exec
+Docker Host
+Docker Image Version
+Docker Server Certificate File Ownership
+Docker Service File Permissions
+Docker Socket File
+Docker Socket File Ownership
+Docker Socket File Permissions
+Docker Socket Mounting
+Docker Storage Partition
+Docker User-Defined Networks
+Docker daemon
+Docker daemon audit rule
+Ensure aufs storage driver is not used (Manual)
+Ensure insecure registries are not used (Manual)
+Host Device Exposure
+IG 2
+Image
+Image Scan
+Kernel Capabilities Restriction
+Level 1 - Docker - Linux
+Manual
+Memory
+Network Namespace Sharing
+PID Mode
+PID Namespace
+PIDs Limit
+Port Mapping
+Port-Level Access Control
+Privileged Container
+Protect Information through Access Control Lists
+Remove Setuid/Setgid Permissions
+Root CA Certificate Rotation
+SECComp Profile Disabled
+SELinux Security Options
+SSH Draining
+SSH Server
+Secrets Management
+Secure Content Trust
+TLS Verification
+UTS Namespace Sharing
+Ulimit Overwrite
+User
+Useradd
+containerd.sock
+docker file
+privileged port mapping
+seccomp Profile
+ulimit
+v8
+
+Only in File 2:
+Administrator Accounts
+Audit /etc/containerd/config.toml
+Audit /etc/sysconfig/docker
+Audit /run/containerd
+Audit Daemon
+Audit Logging
+CPU Sharing
+Container Isolation
+Container Lifecycle Management
+Container Security
+Container Sprawl
+Containerd Socket
+Content Trust
+Daemon JSON Permissions
+Deploy Port-Level Access Control
+Device Sharing
+Docker
+Docker Daemon
+Docker Daemon File Permissions
+Docker Image Repository
+Docker Images
+Docker Inspect
+Docker Logging Driver
+Docker Network
+Docker Root Directory
+Docker Security Operations
+Docker Server Certificate File Permissions
+Docker Server Certificate Root File
+Docker Swarm Manager
+Docker daemon configuration
+Docker socket file permissions
+Establish and follow a process, preferably automated, for granting access to enterprise assets upon new hire, rights grant, or role change of a user.
+File Permissions
+IG
+Image Scanning
+Image Security
+Internal Only - General
+Key Rotation
+Level 2 Profile
+Live Restore
+Log Level
+Manage Access Control for Remote Assets
+Manager Node
+Manual Interface Binding
+Memory Limit
+Network Security
+NetworkMode
+OSAS
+Overlay Network Encryption
+Privileged Port Mapping
+Process Namespace Isolation
+ReadonlyRootfs
+Remove setuid and setgid permissions
+Root CA Certificate
+SELinux
+SSH Daemon
+Seccomp Profile
+Secure Host
+Security Auditing & Monitoring
+TLS Authentication
+TLS CA Certificate File
+USER
+User Account Management
+User Namespace Remapping
+Userland Proxy
+UsernsMode
+Validate Signed Artifacts
+Verify That Acquired Software is Still Supported
+Volume Plugin
+Vulnerability Assessment Tool
+cgroup-parent
+docker history <IMAGE ID>
+docker.sock
+v7 Audit Logging for Access or Changes to Sensitive Data

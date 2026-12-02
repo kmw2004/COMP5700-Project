@@ -1,0 +1,8 @@
+FilePath,DefaultSeverity,RULEID,COUNT
+/tmp/dockerfiles-test/0aba6df5433cc3d6a5c48ebcb75a169ab7eb6bcc.Dockerfile,warning,DL3007,1
+/tmp/dockerfiles-test/148521b598f0698187c8ca005bc20b802777e550.Dockerfile,warning,DL3007,1
+/tmp/dockerfiles-test/1a75c93420a6b979ab36efd24f5a69636592b26f.Dockerfile,warning,DL3007,1
+/tmp/dockerfiles-test/213381037.Dockerfile,warning,DL3007,2
+/tmp/dockerfiles-test/243582765.Dockerfile,warning,DL3007,1
+/tmp/dockerfiles-test/252768648.Dockerfile,warning,DL3007,1
+/tmp/dockerfiles-test/254859346.Dockerfile,warning,DL3007,1

@@ -1,0 +1,197 @@
+Only in File 1:
+Access Control Lists
+Application Whitelisting
+Audit /etc/default/docker
+Audit /etc/docker
+Audit /etc/docker/daemon.json
+Audit Rule for docker.socket
+Auditd Configuration
+Auss Storage Driver
+Authorized Software
+Automated Configuration
+Base Device Size
+CA Certificate Rotation
+CPU Shares
+Centralize Audit Logs
+Container Health Check
+Container Port
+Container Root Filesystem Read-Only
+Container Security Profile
+Containerd Shim Runc
+Containerd Socket File Ownership
+Controlled Use of Administrative Privileges
+DOCKER_CONTENT_TRUST
+Daemon JSON
+Daemon.json
+Daemon.json File Permissions
+Device Configuration
+Docker Bridge
+Docker Build Secret Information
+Docker Capabilities
+Docker Container
+Docker Daemon Access
+Docker Engine
+Docker Engine Version
+Docker Exec
+Docker Host
+Docker Image Version
+Docker Server Certificate Key File Permissions
+Docker Socket File Ownership
+Docker Socket Mounting
+Docker Storage Partition
+Docker Swarm
+Docker Swarm Overlay Network
+Docker User-Defined Networks
+Docker daemon
+Docker daemon audit rule
+Ensure aufs storage driver is not used (Manual)
+Ensure insecure registries are not used (Manual)
+Establish Secure Configurations
+Establish and Maintain a Secure Configuration Process
+Host Device Exposure
+IG 2
+Image
+Kernel Capabilities Restriction
+Level 1 - Docker - Linux
+Manual
+Memory
+Network Namespace Sharing
+PID Mode
+PID Namespace
+PIDs Limit
+Port-Level Access Control
+Privileged Containers
+Protect Information through Access Control Lists
+Remove Setuid/Setgid Permissions
+Root CA Certificate Rotation
+SECComp Profile Disabled
+SSH Draining
+SSH Server
+Secrets Management
+Secure Content Trust
+Swarm Manager
+TLS Verification
+UTS Namespace Sharing
+Ulimit Overwrite
+User
+Useradd
+containerd.sock
+docker file
+privileged port mapping
+
+Only in File 2:
+Audit /etc/containerd/config.toml
+Audit /run/containerd
+Build Kit Remediation
+CHOWN
+CIS Benchmark Recommendation
+CIS Docker Benchmark
+CIS-CAT® Pro
+CPU Sharing
+Container Lifecycle Management
+Container Linking
+Container Management Plane
+Container Runtime
+Container Runtime Configuration
+Container Size
+Container Sprawl Avoidance
+ContainerD
+Containerd Socket
+Containerd socket file ownership
+Content Trust
+Controlled Access Based on the Need to Know
+DAC_OVERRIDE
+Daemon JSON Permissions
+Deploy Port-Level Access Control
+Deployment Method
+Devicemapper Storage Driver
+Directory Ownership
+Docker
+Docker Audit Rule
+Docker Audit Rules
+Docker Authorization Plugin
+Docker Configuration
+Docker Content Trust
+Docker Daemon
+Docker Daemon Auditing
+Docker Daemon Hardening
+Docker History
+Docker Image Builder
+Docker Image Version History
+Docker Security Operations
+Docker Server Certificate Root File
+Docker Swarm Agent
+Docker Swarm Configuration
+Docker Swarm Manager
+Docker Swarm Manager Nodes
+Docker Swarm Security
+Docker Unix Socket
+Docker Version Update
+Docker0
+Ensure only verified packages are installed
+Ensure privileged ports are not mapped within containers
+Establish and Maintain a Secure Network Architecture
+FOWNER
+FSETID
+IG
+Image Version
+Internal Only - General Impact Statement
+Iptables Configuration
+KILL
+Key Rotation
+Key Rule
+Level 2 - Docker - Linux
+Live Restore
+Log Level
+Logging Level
+MKNOD
+Manager Node
+Manual Host Device Exposure
+Manual Interface Binding
+Monitoring and Logging
+NET_BIND_SERVICE
+Network
+Network Traffic Restriction
+NetworkMode
+Networking Configuration
+On-Failure Restart Policy
+Overlay Network Encryption
+Privileged Port Mapping
+Process Namespace Isolation
+ReadonlyRootfs
+Recommendation on Web Server Deployment
+Registry Certificate
+Registry Certificate File Ownership
+Registry Security
+Remove setuid and setgid permissions
+Resource Constraints
+Resource Limits
+Root CA Certificate
+SELinux
+SETFCAP
+SETPID
+SSH Daemon
+SSHd Not Run in Containers
+SYS_CHROOT
+Secure Secrets Storage
+Securely Store Master Images
+Security Considerations
+Security Policies
+Separate Partition for Containers
+Setuid and Setgid Permissions
+Swarm
+Swarm Manager Auto Lock Key
+TLS Authentication
+TLS CA Certificate File
+TLS CA Certificate File Ownership
+Userland Proxy
+Verify That Acquired Software is Still Supported
+Volume Plugin
+auditctl -l | grep /usr/bin/dockerd
+aufs storage driver
+cgroup-parent
+docker images
+docker.sock
+iptables
+useradd
+v7 Audit Logging

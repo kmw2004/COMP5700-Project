@@ -1,0 +1,152 @@
+Only in File 1:
+Administrator Accounts
+Application Whitelisting
+Audit /etc/sysconfig/docker
+Audit Daemon
+Audit Logging
+Container Isolation
+Container Security
+Container Security Profile
+Container Sprawl
+Controlled Use of Administrative Privileges
+Daemon.json
+Device Sharing
+Docker Bridge
+Docker Daemon File Permissions
+Docker Engine
+Docker Engine Version
+Docker Image Repository
+Docker Images
+Docker Inspect
+Docker Logging Driver
+Docker Network
+Docker Root Directory
+Docker Server Certificate File Permissions
+Docker Server Certificate Key File Permissions
+Docker Swarm
+Docker Swarm Overlay Network
+Docker daemon configuration
+Docker socket file permissions
+Establish Secure Configurations
+Establish and Maintain a Secure Configuration Process
+Establish and follow a process, preferably automated, for granting access to enterprise assets upon new hire, rights grant, or role change of a user.
+File Permissions
+Image Scanning
+Image Security
+Internal Only - General
+Level 2 Profile
+Manage Access Control for Remote Assets
+Memory Limit
+Network Security
+OSAS
+Privileged Containers
+Seccomp Profile
+Secure Host
+Security Auditing & Monitoring
+Swarm Manager
+USER
+User Account Management
+User Namespace Remapping
+UsernsMode
+Validate Signed Artifacts
+Vulnerability Assessment Tool
+docker history <IMAGE ID>
+v7 Audit Logging for Access or Changes to Sensitive Data
+
+Only in File 2:
+Audit Configuration
+Audit Rule for /usr/bin/containerd
+Build Kit Remediation
+CHOWN
+CIS Benchmark Recommendation
+CIS Docker Benchmark
+CIS-CAT® Pro
+Container Linking
+Container Management Plane
+Container Runtime
+Container Runtime Configuration
+Container Size
+Container Sprawl Avoidance
+ContainerD
+Containerd socket file ownership
+Controlled Access Based on the Need to Know
+DAC_OVERRIDE
+Daemon.json File
+Daemon.json File Ownership
+Deployment Method
+Devicemapper Storage Driver
+Directory Ownership
+Docker Audit Rule
+Docker Audit Rules
+Docker Authorization Plugin
+Docker Configuration
+Docker Content Trust
+Docker Daemon Auditing
+Docker Daemon Configuration
+Docker Daemon Hardening
+Docker History
+Docker Image Builder
+Docker Image Version History
+Docker Server Certificate File Ownership
+Docker Service File Permissions
+Docker Socket File
+Docker Socket File Permissions
+Docker Swarm Agent
+Docker Swarm Configuration
+Docker Swarm Manager Nodes
+Docker Swarm Security
+Docker Unix Socket
+Docker Version Update
+Docker0
+Ensure only verified packages are installed
+Ensure privileged ports are not mapped within containers
+Establish and Maintain a Secure Network Architecture
+FOWNER
+FSETID
+Image Scan
+Image Version
+Internal Only - General Impact Statement
+Iptables Configuration
+KILL
+Key Rule
+Level 2 - Docker - Linux
+Logging Level
+MKNOD
+Manual Host Device Exposure
+Monitoring and Logging
+NET_BIND_SERVICE
+Network
+Network Traffic Restriction
+Networking Configuration
+On-Failure Restart Policy
+Port Mapping
+Privileged Container
+Recommendation on Web Server Deployment
+Registry Certificate
+Registry Certificate File Ownership
+Registry Security
+Resource Constraints
+Resource Limits
+SELinux Security Options
+SETFCAP
+SETPID
+SSHd Not Run in Containers
+SYS_CHROOT
+Secure Secrets Storage
+Securely Store Master Images
+Security Considerations
+Security Policies
+Separate Partition for Containers
+Setuid and Setgid Permissions
+Swarm
+Swarm Manager Auto Lock Key
+TLS CA Certificate File Ownership
+auditctl -l | grep /usr/bin/dockerd
+aufs storage driver
+docker images
+iptables
+seccomp Profile
+ulimit
+useradd
+v7 Audit Logging
+v8

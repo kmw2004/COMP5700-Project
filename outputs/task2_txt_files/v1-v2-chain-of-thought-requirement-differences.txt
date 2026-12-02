@@ -1,0 +1,857 @@
+Access Control Lists,Protect Information Through Access Control Lists
+Access Control Lists,Restrict Container Privileges
+
+Administrator Accounts,Conduct general computing activities, such as internet browsing, email, and productivity suite use, from the user’s primary, non-privileged account.
+Administrator Accounts,Restrict administrator privileges to dedicated administrator accounts on enterprise assets.
+
+AppArmor Profile,Enable AppArmor Profile
+AppArmor Profile,Ensure that, if applicable, an AppArmor Profile is enabled
+AppArmor Profile,Specify AppArmor Profiles
+
+Audit,audit rule associated with /etc/docker/daemon.json
+Audit,auditctl -l | grep /etc/docker/daemon.json
+
+Audit /etc/containerd/config.toml,Audit /etc/containerd/config.toml if applicable.
+Audit /etc/containerd/config.toml,Configure detailed audit logging for access to sensitive data.
+Audit /etc/containerd/config.toml,Audit the Docker daemon's activities and usage.
+Audit /etc/containerd/config.toml,Configure detailed audit logging for access or changes to sensitive data.
+
+Audit /run/containerd,Enable system logging to include detailed information such as an event source, date, user, timestamp, source addresses, destination addresses, and other useful elements.
+Audit /run/containerd,Ensure auditing is configured for Docker files and directories. Audit /run/containerd directory.
+
+Audit /usr/bin/containerd-shim,Collect Detailed Audit Logs
+
+Audit /usr/bin/containerd-shim-runc-v1,Ensure auditing is configured for Docker files and directories
+
+Audit /usr/bin/containerd-shim-runc-v2,Ensure auditing is configured for Docker files and directories
+
+Audit Configuration,Auditing Enabled
+Audit Configuration,Auditing configuration
+Audit Configuration,Configuration Audit
+Audit Configuration,Container audit
+
+Audit Log Management Process,Address the collection, review, and retention of audit logs for enterprise assets.
+Audit Log Management Process,Centralize, to the extent possible, audit log collection and retention across enterprise assets.
+Audit Log Management Process,Define the enterprise’s logging requirements.
+Audit Log Management Process,Review and update documentation annually or when significant enterprise changes occur that could impact this.
+
+Audit Logging,Audit /var/lib/docker.
+Audit Logging,Configure detailed audit logging for enterprise assets containing sensitive data.
+
+Audit Rule,verify_audit_rule
+
+Auditctl,Configure detailed audit logging for access or changes to sensitive data
+Auditctl,verify audit rule for /usr/bin/containerd-shim
+Auditctl,verify_audit_rule
+Auditctl,Verify an audit rule for /usr/bin/containerd
+
+Auditd,Audit /etc/sysconfig/docker if applicable
+Auditd,Configure detailed audit logging for enterprise assets containing sensitive data.
+
+Auditing,configured for Docker files and directories - /run/containerd (Manual)
+Auditing,configured for Docker files and directories - /var/lib/docker (Manual)
+Auditing,configured for the Docker daemon (Automated)
+Auditing,configure audit logging for Docker files and directories
+Auditing,configured for Docker daemon
+Auditing,configured for Docker files and directories - /etc/default/docker
+Auditing,configured for Docker files and directories - containerd.sock
+Auditing,configured for Docker files and directories - docker.sock
+
+Auditing Configuration,Configured for Docker daemon
+Auditing Configuration,Configured for Docker files and directories
+Auditing Configuration,configured for Docker daemon
+Auditing Configuration,configured for Docker files and directories
+Auditing Configuration,configured for the Docker daemon
+
+Auss Storage Driver,Avoid using aufs as storage driver.
+Auss Storage Driver,Do not use aufs as storage driver.
+
+Authorization Plugin,Enable authorization plugin for Docker commands
+
+Automated Assessment,Assessments can be fully automated and validated to a pass/fail state.
+Automated Assessment,Recommendations include necessary information for automation.
+
+Base Images,Ensure images are scanned and rebuilt to include security patches (Manual)
+
+Bind Mount Propagation Mode,Mount propagation mode allows mounting volumes in shared, slave or private mode on a container. Do not use shared mount propagation mode unless explicitly needed.
+
+Bind Propagation Mode,Mount propagation mode allows mounting volumes in shared, slave or private mode on a container. Do not use shared mount propagation mode unless explicitly needed.
+
+Build Kit Remediation,Initially deploy to a small sub-set of production systems and monitor closely for issues. If there are issues, they can be resolved before deploying more broadly.
+Build Kit Remediation,Read the Impact section of the given Recommendation to help determine if there might be an issue with the targeted systems.
+Build Kit Remediation,Test the configuration changes with representative lab system(s). If issues arise during testing, they can be resolved prior to deploying to any production systems. 
+Build Kit Remediation,Understand the configuration (including installed applications) of the targeted systems.
+
+CIS Benchmark Recommendation,No
+CIS Benchmark Recommendation,Set Correctly
+CIS Benchmark Recommendation,Yes
+
+CIS Configuration Assessment Tool (CIS-CAT® Pro Assessor),Configuration review
+CIS Configuration Assessment Tool (CIS-CAT® Pro Assessor),System hardening
+
+CIS Controls,Ensure that container health is checked at runtime (Manual)
+
+CIS Controls v7 IG 2 Mapped,Configure TLS authentication for Docker daemon
+CIS Controls v7 IG 2 Mapped,Configure auditing for the Docker daemon
+CIS Controls v7 IG 2 Mapped,Configure insecure registries are not used
+CIS Controls v7 IG 2 Mapped,Ensure Userland Proxy is Disabled
+CIS Controls v7 IG 2 Mapped,Ensure centralized and remote logging is configured
+CIS Controls v7 IG 2 Mapped,Set logging level to 'info'
+
+CIS Docker Engine vNext,Implement security best practices for containerized applications
+CIS Docker Engine vNext,Secure configuration posture for Docker Engine vNext
+
+CIS Security Assessment,Identify potential KDEs mentioned in the document.
+CIS Security Assessment,Search for relevant requirements associated with each KDE.
+CIS Security Assessment,Verify that each requirement is supported by the document.
+
+CIS-CAT Automated Assessment,Automated assessment of CIS-CAT requirements
+
+COPY,Use COPY instead of ADD in Dockerfiles
+COPY,Copying files from local host machine to container file system
+
+CPU Sharing,Ensure that CPU priority is set appropriately on containers (Manual)
+CPU Sharing,You should manage the CPU runtime between your containers dependent on their priority within your organization.
+
+Cgroup Usage,Ensure cgroups are configured correctly
+
+Cgroup Usage Confirmation,Confirm container health is checked at runtime
+
+Container Health Checks,Run Container Health Checks at Runtime
+
+Container Image Security,Implement image signing to verify the integrity of container images.
+Container Image Security,Scan container images for vulnerabilities before deployment.
+
+Container Isolation,Containers should be isolated from each other using namespaces or containers.
+Container Isolation,Properly manage container lifecycle.
+
+Container Lifecycle Management,Implement a lifecycle management system for containers, including creation, deletion, and updates.
+
+Container Linking,explicitly defined using container linking
+
+Container Management Tools,Automate deployments using CI/CD pipelines.
+Container Management Tools,Utilize container management tools like Docker Compose or Kubernetes to manage containers.
+
+Container Network Namespace,Ensure Container Network Namespace is Not Shared
+
+Container Networking,Implement network policies to restrict communication between containers.
+Container Networking,Use Docker networks for isolation.
+
+Container Orchestration (Kubernetes),Automated deployment, scaling, and management of containerized applications.
+Container Orchestration (Kubernetes),High availability and fault tolerance.
+
+Container Partition,Create a separate partition for containers
+
+Container Runtime Configuration,Manual
+
+Container Security,Ensure a separate partition for containers has been created (Manual)
+Container Security,Implement container isolation mechanisms to prevent unauthorized access
+
+Container Security Profile,Identify and assess container security profiles.
+Container Security Profile,Verify the effectiveness of container security profiles against CIS benchmarks.
+
+Container Size,Maximum container size should not exceed 8GB.
+Container Size,Minimum container size of 2GB for all containers.
+
+Container Sprawl,Avoided
+
+ContainerD,Audit /usr/bin/containerd if applicable.
+ContainerD,Configure detailed audit logging for access or changes to sensitive data (utilizing tools such as File Integrity Monitoring or Security Information and Event Monitoring).
+ContainerD,Scan and rebuild images to include security patches
+ContainerD,Use only trusted base images
+
+Containerd Shim Runc v2,Audit Docker files and directories
+Containerd Shim Runc v2,Ensure auditing is configured for Docker files and directories
+
+Containerd Socket,Ensure a user for the container has been created (Manual)
+Containerd Socket,Profile Applicability
+Containerd Socket,Set permissions to 660 or more restrictively
+Containerd Socket,Ensure containerd socket file has permissions of 660 or more restrictive permissions
+
+Containerd Socket File,Ensure containerd socket file is owned by root and group owned by root
+Containerd Socket File,Proper permissions (660 or more restrictively)
+Containerd Socket File,Root access to Containerd socket
+Containerd Socket File,Enable Containerd socket file ownership
+Containerd Socket File,Ensure the Containerd socket file is owned by root and group owned by root.
+Containerd Socket File,Set containerd socket file permissions to 660 or more restrictively
+
+Containerd Socket File Ownership,root:root
+
+Containerd Socket File Permissions,644 restrictively
+Containerd Socket File Permissions,644 stricter
+Containerd Socket File Permissions,660
+Containerd Socket File Permissions,660 or more restrictive
+
+Content Trust,Enabled in line with organizational security policy
+
+Controlled Access Based on the Need to Know,Ensure only trusted users are allowed to control Docker daemon (Manual)
+Controlled Access Based on the Need to Know,Execute the following command on the docker host and ensure that only trusted users are members of the docker group.
+
+Controlled Use of Administrative Privileges,Allowlist Authorized Software
+Controlled Use of Administrative Privileges,Ensure insecure registries are not used (Manual)
+
+Custom Networks,defined explicitly using custom networks
+
+Daemon.json,644 or more restrictive
+Daemon.json,Permissions set to 644 or more restrictively
+Daemon.json,Writeable by root
+Daemon.json,writeable by root
+
+Daemon.json File,Proper permissions (644 or more restrictively)
+Daemon.json File,Root access to Daemon.json
+
+Daemon.json File Ownership,root:root
+
+Daemon.json File Permissions,644
+
+Default Docker File Permissions,Restrictly Set to 644
+
+Deploy Port-Level Access Control,user/device authentication
+Deploy Port-Level Access Control,user and/or device authentication
+
+Detailed Logging,Audit /run/containerd.
+Detailed Logging,Ensure auditing is configured for Docker files and directories.
+
+Devicemapper Storage Driver,Do not use devicemapper as storage driver for your Docker instance.
+Devicemapper Storage Driver,Migrate to a supported storage driver before upgrading to Docker Engine v25.0.
+
+Docker,Collect Detailed Audit Logs
+Docker,Enforce Detail Logging for Access or Changes to Sensitive Data
+Docker,Ensure docker.service file permissions are appropriately set (Automated)
+Docker,Image Scanning
+Docker,Rebuilding Images
+Docker,Verify docker.service file permissions are either set to 644 or to a more restrictive value.
+
+Docker Audit Rule,Audit /var/lib/docker directory
+
+Docker Benchmark,Centralized logging configuration
+Docker Benchmark,Configure centralized and remote logging
+Docker Benchmark,Container privilege restriction enforcement
+Docker Benchmark,Daemon-wide custom seccomp profile application
+Docker Benchmark,Ensure TLS CA certificate file ownership
+Docker Benchmark,Ensure TLS CA certificate file permissions are set to root
+Docker Benchmark,Ensure default bridge 'docker0' is not used
+Docker Benchmark,Ensure registry certificate file permissions are set to root
+Docker Benchmark,Experimental feature avoidance
+Docker Benchmark,Live restore enablement
+Docker Benchmark,Restrict container privileges
+Docker Benchmark,Rotate CA certificates
+Docker Benchmark,Rotate node certificates
+Docker Benchmark,Security best practices
+Docker Benchmark,Separate data plane from control plane traffic
+Docker Benchmark,Set Docker service file ownership to root:root
+Docker Benchmark,Set registry certificate file ownership
+
+Docker Bridge,Host network namespace shared
+Docker Bridge,Network configuration for containers
+Docker Bridge,Restrict inter-container communication
+Docker Bridge,Ensure that Docker's default bridge "docker0" is not used (Manual)
+Docker Bridge,Use Docker's user-defined networks for container networking.
+
+Docker Container Configuration,Container Image Selection
+Docker Container Configuration,Networking Configuration
+Docker Container Configuration,Volume Management
+
+Docker Content Trust,Enable content trust for Docker is Enabled (Manual)
+Docker Content Trust,Follow trust procedures while working with image related commands - build, create, pull, push and run.
+
+Docker Daemon,Audit /etc/docker
+Docker Daemon,Automated
+Docker Daemon,Configuration for Docker daemon
+Docker Daemon,Configure TLS Authentication for Docker Daemon
+Docker Daemon,Configuring audit logging
+Docker Daemon,Ensure the default cgroup usage has been confirmed
+Docker Daemon,Hardened Container Host
+Docker Daemon,Hardening of container host
+Docker Daemon,Network Restriction Between Containers
+Docker Daemon,Setting up daemon.json permissions
+Docker Daemon,TLS Authentication for TCP Port
+
+Docker Daemon Audit,Audit /etc/sysconfig/docker
+
+Docker Daemon Audit Rules,Add the line below to the /etc/audit/rules.d/audit.rules file: -w /usr/bin/dockerd -k docker
+Docker Daemon Audit Rules,Verify there are audit rules for the Docker daemon.
+
+Docker Daemon Configuration,Ensure authorization for Docker client commands is enabled (Manual) ...................85
+Docker Daemon Configuration,Ensure experimental features are not implemented in production (Manual) .............97
+Docker Daemon Configuration,Ensure that a daemon-wide custom seccomp profile is applied if appropriate (Manual) . 95
+Docker Daemon Configuration,Ensure userland Proxy is Disabled (Manual) ........................93
+
+Docker Daemon File Ownership,644 restrictively
+Docker Daemon File Ownership,644 stricter
+Docker Daemon File Ownership,Root:root
+
+Docker Daemon Hardening,Container Host Hardened
+Docker Daemon Hardening,Hardened Docker Host
+
+Docker Daemon Level,Ulimits should be honored
+
+Docker Daemon Log Level,Set Docker daemon log level to info
+Docker Daemon Log Level,set to info
+
+Docker Daemon Ulimit,Override Default Ulimit
+
+Docker Directory Permissions,correctly set to root
+
+Docker Engine,Access Ports
+Docker Engine,Linux-based platforms (RHEL 7 & Ubuntu 20.04)
+Docker Engine,Manage Containers
+Docker Engine,Secure configuration posture
+Docker Engine,Use Up-to-Date and Trusted Third-Party Software
+Docker Engine,Version v26.1.4
+Docker Engine,v8
+Docker Engine,Containerization technology for building and running applications.
+Docker Engine,Ensure Containerized Application Runs on Docker Engine
+Docker Engine,Ensure secure images are maintained.
+Docker Engine,Support for various operating systems (Linux, Windows).
+Docker Engine,Ulimits must be set correctly to avoid host system instability.
+
+Docker Exec,Run commands as root
+
+Docker Exec Commands,Privileged
+
+Docker History,verify authenticity of packages
+Docker History,Verify authenticity of packages before installing them into images.
+
+Docker Image,Ensure secrets are not stored in Dockerfiles
+Docker Image,Maintain secure images
+
+Docker Image Registry,Storage for storing and retrieving Docker images.
+Docker Image Registry,Versioning and management of images.
+
+Docker Image Versions,Latest version of image (as reported in repository)
+Docker Image Versions,Version Pinning
+Docker Image Versions,Ensure that you are using the latest version of the images within your repository and not cached older versions.
+Docker Image Versions,Match the version of the image you are running to the latest version reported in your repository.
+
+Docker Images,Do not store any secrets in Dockerfiles.
+Docker Images,Use standard, industry-recommended hardening configuration templates for application infrastructure components.
+Docker Images,docker images
+
+Docker Kernel Capabilities,Ensure that Linux kernel capabilities are restricted within containers
+
+Docker Logging Driver,syslog
+Docker Logging Driver,syslog-address=tcp://192.xxx.xxx.xxx
+
+Docker Network,Implement and manage a firewall on servers, where supported.
+Docker Network,Ensure that the host’s user namespaces are not shared (Manual)
+Docker Network,Implement and manage a firewall on servers
+
+Docker Registry,Registry Certificate File Ownership
+Docker Registry,TLS Authentication for Docker Daemon
+
+Docker Registry Certificate,Ensure permissions are set to 444 or more restrictively.
+Docker Registry Certificate,Verify individual ownership and group ownership of registry certificates.
+
+Docker Registry Certificates,Ensure registry certificate files have permissions of 444 or are more restrictively set.
+Docker Registry Certificates,Verify registry certificate file ownership is set to root:root.
+
+Docker Root Directory,Create a separate partition for the /var/lib/docker mountpoint.
+Docker Root Directory,Ensure a separate partition for containers has been created (Manual)
+
+Docker Secrets Management,Use Secret Management Commands for Managing Secrets in a Swarm Cluster
+
+Docker Security Operations,Ensure that the host's user namespaces are not shared
+
+Docker Server Certificate,Configure Data Access Control Lists
+Docker Server Certificate,Ensure that the Docker server certificate file ownership is set to root:root
+Docker Server Certificate,Protect Information through Access Control Lists
+
+Docker Server Certificate File,Ensure that Docker server certificate file ownership is set to root:root
+Docker Server Certificate File,Ensure that the Docker server certificate file ownership is set to root:root (Manual) ....................... 112
+Docker Server Certificate File,Individual ownership by root required for security
+Docker Server Certificate File,Proper permissions for the file (444 or more restrictively)
+Docker Server Certificate File,Root access to Docker server
+Docker Server Certificate File,Ensure Docker server certificate file ownership is set to root:root
+Docker Server Certificate File,Ensure that the Docker server certificate key file ownership is set to root:root (Manual)
+Docker Server Certificate File,Individual Ownership by Root
+Docker Server Certificate File,Restrict Administrator Privileges to Dedicated Administrator Accounts
+Docker Server Certificate File,Set ownership to root:root
+Docker Server Certificate File,Set permissions to 444 or more restrictively
+
+Docker Server Certificate Key File,Individual ownership by root
+Docker Server Certificate Key File,Protect Information through Access Control Lists
+Docker Server Certificate Key File,Set permissions to 400
+Docker Server Certificate Key File,Ensure that the Docker server certificate key file is set to root:
+Docker Server Certificate Key File,Restrict Administrator Privileges to Dedicated Administrator Accounts
+Docker Server Certificate Key File,Set ownership to root:root
+Docker Server Certificate Key File,Set permissions to 444 or more restrictively
+Docker Server Certificate Key File,root:root
+
+Docker Server Certificate Key File Permissions,400
+Docker Server Certificate Key File Permissions,660
+
+Docker Shared-Storage Volume Plugin,Create Docker volume for container data
+Docker Shared-Storage Volume Plugin,Container data persistence
+Docker Shared-Storage Volume Plugin,Data volume creation
+
+Docker Socket,Container health check
+Docker Socket,Not mounted inside containers
+Docker Socket,Set permissions to 660 or more restrictively
+Docker Socket,root
+Docker Socket,Configure detailed audit logging for access or changes to sensitive data
+Docker Socket,Ensure that no containers mount docker.sock as a volume.
+Docker Socket,Mounting the Docker socket inside containers is restricted.
+Docker Socket,Not specified in the document
+Docker Socket,The host's user namespace must not be shared with the Docker socket.
+Docker Socket,ensure that Docker socket is not mounted inside any containers
+
+Docker Socket File,Proper permissions (660 or more restrictively)
+Docker Socket File,Root access to Docker socket
+Docker Socket File,Ensure that the Docker socket file ownership is set to root:docker
+
+Docker Socket File Ownership,root:root
+
+Docker Socket File Permissions,660
+Docker Socket File Permissions,644 or more restrictively
+
+Docker Socket Mounts,Not mounted inside any containers
+
+Docker Storage,Create a separate partition for storing Docker files.
+Docker Storage,Use Logical Volume Manager (LVM) to create new partitions.
+
+Docker Swarm,Bound to a specific host interface
+Docker Swarm,Ensure that swarm services are bound to a specific host interface
+Docker Swarm,Ensure that the minimum number of required manager nodes have been created in a swarm (Manual)
+Docker Swarm,Profile Applicability: • Level 1 - Docker Swarm
+Docker Swarm,ensure swarm mode is set to '5'
+Docker Swarm,swarm mode is not Enabled, if not needed
+Docker Swarm,Ensure that all Docker swarm overlay networks are encrypted (Manual)
+Docker Swarm,Ensure that the minimum number of manager nodes have been created in a swarm (Manual)
+Docker Swarm,Management Plane Traffic Separated From Data Plane Traffic
+Docker Swarm,Profile Applicability
+Docker Swarm,swarm manager nodes created
+Docker Swarm,swarm mode enabled
+
+Docker Swarm Manager,Ensure Docker Swarm Manager is running
+Docker Swarm Manager,Run Docker Swarm Manager in Auto-Lock Mode
+
+Docker Swarm Node Certificates,Every 90 days
+Docker Swarm Node Certificates,Rotate swarm node certificates as appropriate (Manual)
+
+Docker Swarm Overlay Networks,Ensure that all Docker swarm overlay networks are encrypted.
+
+Docker Swarm Root CA Certificate,Rotation of root CA certificates
+
+Docker Unix Socket,Ensure root ownership for security reasons.
+Docker Unix Socket,Ensure ownership is correctly set to root and docker.
+
+Docker User Namespaces,Container health check
+
+Docker Userland Proxy,Disable userland proxy service
+
+Docker Version,Up-to-date Docker version
+
+Docker Version Update,Up to Date Docker Version
+
+Docker daemon,Auditing
+Docker daemon,Auditing Configuration
+Docker daemon,Base Device Size Control
+Docker daemon,Centralized Logging
+Docker daemon,Configuration Management
+Docker daemon,Configure auditing is configured for Docker files and directories /usr/bin/containerd-shim-runc-v1
+Docker daemon,Ensure /etc/subuid and /etc/subgid exist.
+Docker daemon,Ensure Docker is allowed to make changes to iptables
+Docker daemon,Ensure TLS authentication for Docker daemon is configured
+Docker daemon,Ensure base device size is not changed until needed
+Docker daemon,Ensure centralized and remote logging is configured
+Docker daemon,Ensure containers are restricted from acquiring new privileges
+Docker daemon,Ensure secure registries are not used
+Docker daemon,Ensure that the version of Docker is up to date
+Docker daemon,Ensure the container host has been Hardened
+Docker daemon,Establish and maintain a secure configuration process
+Docker daemon,Hardened Container Host
+Docker daemon,HealthCheck
+Docker daemon,Logging Level
+Docker daemon,Network Restriction
+Docker daemon,Permissions
+Docker daemon,Remote Logging
+Docker daemon,Rootless mode executes the Docker daemon and containers inside a user namespace
+Docker daemon,Run the Docker daemon as a non-root user, if possible (Manual)
+Docker daemon,Start docker daemon with --userns-remap flag: dockerd --userns-remap=default
+Docker daemon,TLS Authentication
+Docker daemon,Ulimit Configuration
+Docker daemon,Update
+Docker daemon,iptables Access
+
+Docker daemon configuration,Ensure network traffic is restricted between containers on the default bridge (Manual)
+Docker daemon configuration,Run the Docker daemon as a non-root user, if possible (Manual)
+Docker daemon configuration,Running in rootless mode executes the Docker daemon and containers inside a user namespace, with both the daemon and the container are running without root privileges.
+Docker daemon configuration,There are multiple prerequisites depending on which distribution that is in use, and also known limitations regarding networking and resource limitation.
+
+Docker shim-runc,Audit Docker files and directories for access or changes to sensitive data.
+Docker shim-runc,Ensure auditing is configured for Docker files and directories.
+
+Dockerd,Base Device Size Management
+Dockerd,Docker Daemon
+Dockerd,Review /etc/docker/daemon.json to ensure the `--no-new-privileges` parameter is present and not set to false.
+Dockerd,Start the Docker daemon with the --no-new-privileges option.
+Dockerd,Use standard, industry-recommended hardening configuration templates for application infrastructure components.
+Dockerd,Authorization Plugin Configuration
+Dockerd,Daemon Start
+Dockerd,Docker daemon
+Dockerd,check settings in /etc/docker/daemon.json
+Dockerd,dockerd start-up options
+
+Dockerfile,A set of instructions to build a Docker image.
+Dockerfile,Ability to package an application into a container.
+
+Ensure Content trust for Docker is Enabled,Manual
+
+Ensure all signed artifacts are validated,Manual
+Ensure all signed artifacts are validated,validated
+
+Ensure containers use only trusted base images,Manual
+
+Ensure images are scanned and rebuilt to include security patches,Manual
+
+Ensure only verified packages are installed,Manual
+
+Ensure secrets are not stored in Dockerfiles,Manual
+
+Ensure setuid and setgid permissions are removed,Manual
+
+Ensure that COPY is used instead of ADD in Dockerfiles,Manual
+
+Ensure that HEALTHCHECK instructions have been added to container images,Manual
+
+Ensure that a user for the container has been created,Manual
+
+Ensure unnecessary packages are not installed in the container,Manual
+
+Ensure update instructions are not used alone in Dockerfiles,Manual
+
+Establish Secure Configurations,Ensure configurations are hardened against vulnerabilities.
+Establish Secure Configurations,Implement secure configuration management practices.
+Establish Secure Configurations,Protect sensitive data through appropriate access controls.
+
+Establish and Maintain a Secure Configuration Process,4
+Establish and Maintain a Secure Configuration Process,v7
+
+Establish and Maintain a Secure Network Architecture,Availability
+Establish and Maintain a Secure Network Architecture,Least Privilege
+Establish and Maintain a Secure Network Architecture,Segregation
+
+File Permissions,set to 644 or more restrictively
+
+Guidance Items,Recommendations regarding system management and deployment
+
+HEALTHCHECK,Ensure that HEALTHCHECK instructions have been added to container images
+
+Host Device Exposure,Restrict Host Device Access
+
+IG 1,Account Monitoring and Control
+IG 1,Conduct general computing activities, such as internet browsing, email, and productivity suite use, from the user’s primary, non-privileged account.
+IG 1,Enable Authorization for Docker Client Commands
+IG 1,Ensure auditing is configured for the Docker daemon
+IG 1,Ensure centralized and remote logging is configured
+IG 1,Ensure that experimental features are not implemented in production
+IG 1,Ensure that management plane traffic is separated from data plane traffic
+IG 1,Ensure that swarm manager is run in auto-lock mode
+IG 1,Ensure that the container’s root filesystem is mounted as read only (Manual)
+IG 1,Ensure that the host's IPC namespace is not shared
+IG 1,Establish Secure Configurations
+IG 1,Establish an Access Granting Process
+IG 1,Execute the following command on the docker host and ensure that only trusted users are members of the docker group.
+IG 1,Perform traffic filtering between network segments
+IG 1,Restrict administrator privileges to dedicated administrator accounts on enterprise assets.
+IG 1,Use Unique Passwords
+IG 1,Application Software Security
+IG 1,Conduct both authenticated and unauthenticated scans using a SCAP-compliant vulnerability scanning tool.
+IG 1,Controlled Use of Administrative Privileges
+IG 1,Ensure a separate partition for containers has been created (Manual)
+IG 1,Ensure base device size is not changed until needed
+IG 1,Ensure that CPU priority is set appropriately on containers (Manual)
+IG 1,Ensure that container health is checked at runtime (Manual)
+IG 1,Ensure that the container's root filesystem is mounted as read only (Manual)
+IG 1,Manual
+IG 1,Perform automated vulnerability scans of internal enterprise assets on a quarterly, or more frequent basis.
+IG 1,Profile Applicability: By default, all containers on a Docker host share resources equally. By using the resource management capabilities of the Docker host you can control the host CPU resources that a container may consume.
+IG 1,Restrict Administrator Privileges to Dedicated Administrator Accounts
+IG 1,use up-to-date and trusted third-party software
+IG 1,v8
+
+IG 1 IG 2 IG 3,Ensure that swarm manager is run in auto-lock mode
+IG 1 IG 2 IG 3,Establish Secure Configurations
+
+Image Scanning,Perform regular image scanning using tools like Clair or Trivium.
+
+Image Sprawl,Avoided by 6.1
+
+Image Versioning,Implement a version control system for images.
+Image Versioning,Use specific image versions to ensure compatibility and security.
+
+Internal Only - General Impact Statement,Any security, functionality, or operational consequences that can result from following the recommendation.
+
+Key Rotation,Ensure node certificates are rotated every 90 days
+Key Rotation,Rotate swarm node certificates
+
+Level 1 - Docker - Linux,Establish Secure Configurations
+
+Linux Kernel Capabilities,Restrict Linux Kernel Capabilities
+
+Logging Level Set,Logging Level: Info
+
+Maintain Secure Images,Ensure that all executables depend on setuid or setgid permissions are carefully reviewed for each image.
+Maintain Secure Images,Removing setuid and setgid permissions in the images can prevent privilege escalation attacks within containers.
+
+Maintain secure images,Removing setuid and setgid permissions in the images can prevent privilege escalation attacks within containers.
+Maintain secure images,Review all processes to ensure that they require these permissions.
+
+Manage Access Control for Remote Assets,Determine amount of access to enterprise resources based on
+Manage Access Control for Remote Assets,Ensure that only network ports, protocols, and services listening on a system with validated business needs, are running on each system.
+Manage Access Control for Remote Assets,Set the default ulimit options as appropriate in your environment.
+
+Management Plane Traffic Separation,Ensure that management plane traffic is separated from data plane traffic (Manual)
+
+Manager Node,Ensure the minimum number of required manager nodes is created in a swarm.
+Manager Node,Maintain documented, standard security configuration standards for all authorized operating systems and software.
+
+Manual,Ensure that incoming container traffic is bound to a specific host interface
+Manual,By default, Docker containers can make connections to the outside world, but the outside world cannot connect to containers and each outgoing connection will appear to originate from one of the host machine's own IP addresses. You should only allow container services to be contacted through a specific external interface on the host machine.
+Manual,Ensure that incoming container traffic is bound to a specific host interface (Manual)
+
+Master Image,Store master images and templates securely configured servers, validated with integrity monitoring tools
+
+NET_RAW,Remove NET_RAW if not required
+NET_RAW,Remove NET_RAW capability if not required
+
+Network Security,Configure network policies to restrict communication between containers and external systems.
+Network Security,Use firewalls to control inbound/outbound traffic.
+
+Network Traffic Restriction,Containers on Default Bridge
+
+No New Privileges,Container is restricted from acquiring additional privileges via suid or sgid bits.
+No New Privileges,Prevent subversion of privileged binaries.
+
+Node Certificates Rotation,Ensure that node certificates are rotated as appropriate (Manual)
+
+Operational Security,Implement monitoring and logging to detect suspicious activity.
+Operational Security,Regularly review container configurations for security best practices.
+
+Overlay Network,Encrypt Sensitive Data in Transit
+
+Overlay Networks,Encrypt Sensitive Data in Transit
+
+PID Namespace,Enable PID namespace for containers
+
+Port Mapping,Ensure privileged ports are not mapped within containers
+
+Port Mapping Restrictions,Restrict Port Mappings in Containers
+
+Privileged Containers,Ensure that privileged containers are not used (Manual)
+Privileged Containers,Ensure privileged containers are not used (Manual)
+
+Privileged Ports,Ensure only network ports, protocols, and services listening on a system with validated business needs, are running on each system.
+Privileged Ports,Ensure privileged ports are not mapped within containers
+
+ReadonlyRootfs,Enable use --tmpfs for temporary file writes to /tmp
+ReadonlyRootfs,Enforce read-only root filesystem
+
+Registry Certificate File,Ensure registry certificate file ownership is set to root:root
+
+Registry Certificate File Ownership,Set ownership to root:root
+Registry Certificate File Ownership,Set permissions to 444 or more restrictively
+
+Registry Certificate Files,Individual ownership and group ownership for registry certificate files to root
+Registry Certificate Files,Ensure registry certificate file ownership is set to root:root
+
+Registry Security,Insecure Registries Not Used
+
+Resource Limits,Define resource limits (CPU, memory) for each container based on its needs.
+
+Restrict Administrator Privileges to Dedicated Administrator Accounts,Email
+Restrict Administrator Privileges to Dedicated Administrator Accounts,Enterprise assets
+Restrict Administrator Privileges to Dedicated Administrator Accounts,General computing activities
+Restrict Administrator Privileges to Dedicated Administrator Accounts,Internet browsing
+Restrict Administrator Privileges to Dedicated Administrator Accounts,Productivity suite use
+
+Root CA Certificate,Rotate root CA certificates as appropriate
+
+Root Filesystem Read-Only Mode,Mount Root Filesystem as Read-Only
+
+SELinux,Mandatory Access Control (MAC) system
+
+SELinux Security Options,Ensure that, if applicable, SELinux security options are set
+SELinux Security Options,Set SELinux Security Options
+
+SSH Daemon,Difficult to manage access policies and security compliance for SSH server
+SSH Daemon,Difficult to manage access policies and security compliance for SSH server...
+
+SSH Dependant Restart Policy,Set SSH Sshd Restart Policy to 5
+
+SSH Dependant Rules,Ensure SSH is not run within containers
+
+SSH Draining,Ensure that sshd is not run within containers
+
+SSH Duration,Configure SSH Port Limit
+
+Secure Container Runtime Configuration,Ensure AppArmor Profile is enabled (Manual).
+Secure Container Runtime Configuration,Ensure Linux kernel capabilities are restricted within containers (Manual).
+Secure Container Runtime Configuration,Ensure SELinux security options are set (Manual).
+Secure Container Runtime Configuration,Ensure mount propagation mode is not set to shared (Manual).
+Secure Container Runtime Configuration,Ensure privileged containers are not used (Manual).
+Secure Container Runtime Configuration,Ensure privileged ports are not mapped within containers (Manual).
+Secure Container Runtime Configuration,Ensure sensitive host system directories are not mounted on containers (Manual).
+Secure Container Runtime Configuration,Ensure sshd is not run within containers (Manual).
+Secure Container Runtime Configuration,Ensure swarm mode is not Enabled, if not needed.
+Secure Container Runtime Configuration,Ensure that only needed ports are open on the container (Manual).
+
+Secure Secrets Storage,Manual
+
+Securely Store Master Images,Integrity Monitoring
+Securely Store Master Images,Minimize Application Infrastructure Attack Surface
+Securely Store Master Images,Validation of Image Changes
+
+Security Best Practices,Follow security best practices for image building and deployment.
+Security Best Practices,Implement vulnerability scanning.
+
+Separate partition for containers,Create a separate partition for containers
+
+Signed Artifact Validation,Manual
+
+Supply Chain Security,Establish secure development practices and conduct vulnerability assessments throughout the supply chain.
+Supply Chain Security,Use trusted vendors and suppliers.
+
+Swarm Manager,Ensure a single manager is elected
+Swarm Manager,Manage the swarm
+Swarm Manager,Rotate management plane traffic
+Swarm Manager,Run in auto-lock mode
+Swarm Manager,Separate node certificates from data plane traffic
+
+Swarm Manager Auto Lock Key,Enable Swarm Management
+Swarm Manager Auto Lock Key,Rotate Swarm Manager Auto Lock Key Periodically
+
+Swarm Manager Auto-Lock,Automated rotation of swarm manager auto-lock keys periodically.
+Swarm Manager Auto-Lock,Ensure that the swarm manager auto-lock key is rotated periodically (Manual)
+
+Swarm Manager Auto-Lock Key,Enable auto-lock mode
+Swarm Manager Auto-Lock Key,Rotate periodically
+
+Swarm Mode,Configure Swarm Mode Settings
+Swarm Mode,Enable Swarm Mode
+
+Swarm Overlay Networks,Encrypt All Docker Swarm Overlay Networks
+
+SysConfig Docker File Permissions,correctly set permissions to 644 or more restrictively
+
+Sysconfig/Docker File Permissions,correctly set permissions to 644 or restrictively
+
+TLS Authentication,Configure TLS authentication for Docker Swarm APIs (if used)
+TLS Authentication,Configure TLS authentication for Docker daemon
+TLS Authentication,Manage access control for R
+
+TLS Authentication for Docker Daemon,Configure Userland Proxy Disabled
+TLS Authentication for Docker Daemon,Configure centralized and remote logging
+TLS Authentication for Docker Daemon,Ensure daemon.json file permissions are appropriately set
+TLS Authentication for Docker Daemon,Ensure registry certificate file permissions are appropriately set
+TLS Authentication for Docker Daemon,Ensure that /etc/docker directory permissions are appropriately set
+TLS Authentication for Docker Daemon,Ensure the Docker server certificate key file permissions are appropriately set
+TLS Authentication for Docker Daemon,Set docker.service file permissions to appropriately set
+TLS Authentication for Docker Daemon,Set docker.socket file permissions to appropriately set
+
+TLS CA Certificate File,Configure Data Access Control Lists
+TLS CA Certificate File,Controlled Use of Administrative Privileges
+TLS CA Certificate File,Ensure that TLS CA certificate file permissions are set to 444 or is set more restrictively (Manual)
+TLS CA Certificate File,Protect Information through Access Control Lists
+TLS CA Certificate File,Restrict Administrator Privileges to Dedicated Administrator Accounts
+TLS CA Certificate File,authenticate Docker server
+TLS CA Certificate File,protect from tampering
+TLS CA Certificate File,verify_certificate_ownership
+
+TLS CA Certificate File Ownership,Set ownership to root:root
+TLS CA Certificate File Ownership,Set permissions to 444 or more restrictively
+
+UTS Namespace,Enable UTS namespace to prevent host-based hostname sharing
+
+UTSMode,Enable UTS namespace for containers
+
+Ulimit Overwrite,Ensure that the host's process namespace is not shared
+
+User Account Management,Account Management
+User Account Management,Ensure that container images you use are either written from scratch or are based on another established and trusted base image downloaded over a secure channel.
+User Account Management,Use processes and tools to assign and manage authorization to credentials for user accounts, including administrator accounts, as well as service accounts, to enterprise assets and software.
+
+User Accounts,Account Management
+User Accounts,Ensure that container images you use are either written from scratch or are based on another established and trusted base image downloaded over a secure channel.
+User Accounts,Use processes and tools to assign and manage authorization to credentials for user accounts, including administrator accounts, as well as service accounts, to enterprise assets and software.
+
+User Namespace Remapping,Dockerd --userns-remap=default
+User Namespace Remapping,Ensure /etc/subuid and /etc/subgid exist.
+
+Userland Proxy,Disable userland proxy service
+
+UsernsMode,Ensure that the host's user namespaces are not shared (Manual)
+UsernsMode,You should not share the host's user namespaces with containers
+
+Verified Package Installation,Manual
+
+Verify That Acquired Software is Still Supported,18.3
+Verify That Acquired Software is Still Supported,v7
+
+Vulnerability Scanning Tools,execute docker ps --quiet
+
+aufs,Is not a supported driver in many Linux distributions using latest kernels and has been deprecated with Docker Engine release 20.
+aufs,Not used as storage driver for Docker instances.
+
+cgroup,Monitoring and confirming by attaching to different cgroup, excess permissions and resources might be granted to the container and this can therefore prove to be a security risk.
+cgroup,Monitoring and confirming by attaching to a different cgroup, excess permissions and resources might be granted to the container and this can therefore prove to be a security risk.
+
+cgroup usage,Confirmed cgroup usage
+
+cgroup-parent,Ensure the default cgroup usage has been confirmed
+
+daemon.json File Permissions,644 or more restrictively
+
+docker images,Identify and list all currently instantiated Docker images.
+
+docker.service,Audit the docker.service file to determine if it exists.
+docker.service,Verify the audit rule for /usr/lib/systemd/system/docker.service.
+docker.service,644
+docker.service,Audit the docker.service file to understand its parameters and configuration.
+docker.service,Verify that audit rules are defined for this service.
+
+docker.sock,Audit Docker socket access
+docker.sock,Automated
+docker.sock,Automated Audit
+
+docker.socket,Ensure proper permissions (644 or more restrictive) on the file.
+docker.socket,Read/Write access to the Docker remote API
+docker.socket,root privileges required for setting ownership and group ownership.
+docker.socket,Controlled Use of Administrative Privileges
+docker.socket,Ensure that docker.socket file permissions are set to 644 or more restrictive (Automated)
+docker.socket,Restrict administrator privileges to dedicated administrator accounts on enterprise assets.
+docker.socket,Set permissions to 644 or more restrictively
+
+iptables Configuration,Docker is Allowed to Make Changes
+
+privileged ports,Not mapped within containers
+
+runc,Collect Detailed Audit Logs
+runc,Enforce Detail Logging for Access or Changes to Sensitive Data
+runc,Implement a rule for /usr/bin/runc -k docker
+runc,Audit /usr/bin/runc if applicable
+runc,Enable detailed audit logging for access or changes to sensitive data
+
+seccomp Profile,Apply custom seccomp profile
+seccomp Profile,Disabled (Manual)
+seccomp Profile,Review seccomp profile
+seccomp Profile,Apply a custom seccomp profile
+seccomp Profile,Not specified in the document
+
+ulimit,Configure default ulimit options in the environment.
+ulimit,Ensure proper control over system resources through setting a default ulimit.
+
+user,Ensure user exists in image
+user,Run as a non-root user
+user,Ensure the Dockerfile includes USER directive and creates a user before the USER instruction.
+user,User must be able to read/write to bound directory.
+
+v7,Restrict administrator privileges to dedicated administrator accounts on enterprise assets.
+v7,Segment the network based on sensitivity
+v7,Verify That Acquired Software is Still Supported
+v7,Ensure Detail Logging for Access or Changes to Sensitive Data
+
+v8,Implement Application Firewalls
+v8,Implement and Manage a Firewall on Servers
+
